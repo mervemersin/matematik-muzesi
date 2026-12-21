@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sanal Matematik Müzesi</title>
+<meta name="claude:search" content="Üç salonlu, tarayıcıda ve VR gözlükle gezilebilen 3D sanal matematik müzesi. Ziyaretçi Türk matematikçiler, dünyadan matematikçiler ve öğrenci eserleri salonlarında yürüyüp dönen matematiksel nesneleri ve tanıtım panolarını inceler. İznik mavisi ve turkuaz tonlarında, WebXR ile çalışan bir sanal galeri.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--blue:#1d4e89;--tq:#2bb3a8;--red:#c8372d;--sun:#f2b632;--bg:light-dark(#f4f7fb,#0e1a2b);--ink:light-dark(#10213a,#eef3fa);--card:light-dark(#ffffff,#16263d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#intro{position:fixed;inset:0;z-index:20;background:var(--blue);color:#fff;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);overflow:auto}
+#intro .art{background:radial-gradient(circle at 50% 50%,#2a63a8 0,#1d4e89 70%);display:grid;place-items:center;padding:24px}
+#intro .art svg{width:min(100%,460px);height:auto}
+#intro .txt{padding:clamp(24px,5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:18px;background:#163e6e}
+#intro h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0;font-weight:800}
+#intro p{margin:0;max-width:34em;color:#d9e6f5}
+.halls{display:grid;gap:10px}
+.halls button{display:flex;align-items:center;gap:12px;text-align:start;background:#ffffff14;color:#fff;padding:10px 14px}
+.halls button:hover{background:#ffffff26}
+.halls i{width:14px;height:14px;border-radius:50%;flex:none}
+#go{background:var(--sun);color:#10213a;font-weight:800;font-size:18px;align-self:start;padding:0 28px}
+.small{font-size:13px;color:#b8cbe3}
+@media(max-width:760px){#intro{grid-template-columns:1fr}#intro .art{min-height:38vh}}
+</style>
+<section id="intro" aria-label="Giriş">
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 400 400">
+      <g fill="none" stroke-width="3">
+        <circle cx="200" cy="200" r="170" stroke="#2bb3a8" opacity=".5"/>
+        <circle cx="200" cy="200" r="120" stroke="#fff" opacity=".25"/>
+        <polygon points="200,40 339,280 61,280" stroke="#f2b632"/>
+        <polygon points="200,360 61,120 339,120" stroke="#2bb3a8"/>
+        <path d="M200 200 h21 v21 h-55 v-55 h89 v89 h-144 v-144 h233" stroke="#fff" opacity=".8"/>
+      </g>
+      <circle cx="200" cy="200" r="8" fill="#c8372d"/>
+    </svg>
+  </div>
+  <div class="txt">
+    <h1>Sanal Matematik Müzesi</h1>
+    <p>Üç salonda yürüyün: Türkiye'den matematikçiler, dünyadan matematikçiler ve öğrencilerin kendi matematiksel eserleri. Bilgisayarda, telefonda ve VR gözlükle gezilebilir.</p>
+    <div class="halls" id="hallList"></div>
+    <button id="go">Müzeye gir</button>
+    <p class="small">Bilgisayar: W A S D ile yürü, fareyle sürükleyerek bak. Telefon: ekranı sürükle, alttaki oklarla yürü. VR gözlük: sağ alttaki gözlük düğmesi, kolun çubuğuyla yürü.</p>
+  </div>
+</section>
+
+<style>
+#hud{position:fixed;top:10px;left:10px;right:10px;z-index:10;display:none;gap:8px;flex-wrap:wrap}
+#hud button{background:#10213ad9;color:#fff;backdrop-filter:blur(6px)}
+#hud button i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:8px}
+#pad{position:fixed;left:16px;bottom:16px;z-index:10;display:none;flex-direction:column;gap:8px}
+#pad button{width:60px;height:60px;padding:0;background:#10213ad9;color:#fff;font-size:24px;touch-action:none}
+#info{position:fixed;right:12px;bottom:12px;z-index:11;width:min(360px,calc(100% - 100px));background:var(--card);color:var(--ink);border-radius:16px;padding:18px 18px 14px;box-shadow:0 10px 40px #0005;display:none}
+#info h2{margin:0 0 2px;font-size:22px;line-height:1.15}
+#info .y{font-size:13px;opacity:.7;margin-bottom:8px}
+#info p{margin:0 0 10px;font-size:15px}
+#info button{background:var(--blue);color:#fff}
+#load{position:fixed;inset:auto 0 0 0;z-index:30;padding:10px;text-align:center;font-size:13px;background:#10213a;color:#fff}
+</style>
+<nav id="hud" aria-label="Salonlar"></nav>
+<div id="pad"><button id="fw" aria-label="İleri yürü">▲</button><button id="bw" aria-label="Geri yürü">▼</button></div>
+<aside id="info" aria-live="polite"><h2 id="iT"></h2><div class="y" id="iY"></div><p id="iD"></p><button id="iX">Kapat</button></aside>
+<div id="load">3D müze yükleniyor…</div>
+<div id="stage"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/aframe@1.6.0/dist/aframe-v1.6.0.min.js"></script>
+<script>
+{
+const touch={f:0,b:0};
+const HALLS=[
+ {id:'tr',name:'Türkiye\'den Matematikçiler',color:'#2bb3a8',x:-18},
+ {id:'dunya',name:'Dünyadan Matematikçiler',color:'#c8372d',x:0},
+ {id:'ogr',name:'Öğrenci Eserleri',color:'#f2b632',x:18}
+];
+const EX={
+ tr:[
+  {t:'Cahit Arf',y:'1910 – 1997',s:'knot',d:'Arf değişmezi (1941), Arf halkaları ve Hasse–Arf teoremi onun adını taşır. Göttingen\'de Helmut Hasse ile çalıştı. Portresi ve bir formülü 10 TL banknotunun arka yüzünde yer aldı.'},
+  {t:'Ali Kuşçu',y:'1403 – 1474',s:'rings',d:'Semerkant\'ta Uluğ Bey Rasathanesi\'nde çalıştı. Fatih Sultan Mehmet\'in davetiyle İstanbul\'a gelip Ayasofya Medresesi\'nde ders verdi. Aritmetik ve astronomi üzerine eserleri yüzyıllarca okutuldu.'},
+  {t:'Takiyüddin',y:'1526 – 1585',s:'astro',d:'1577\'de İstanbul Rasathanesi\'ni kurdu. Trigonometri cetvellerinde ondalık kesirleri kullanan ilk bilginlerdendir. Mekanik saatler ve gözlem aletleri tasarladı.'},
+  {t:'Hüseyin Tevfik Paşa',y:'1832 – 1901',s:'vectors',d:'1882\'de İstanbul\'da İngilizce yayımladığı "Linear Algebra" kitabıyla vektör cebiri üzerine özgün bir çalışma ortaya koydu. Vidinli Tevfik Paşa olarak da bilinir.'},
+  {t:'Salih Zeki',y:'1864 – 1921',s:'book',d:'Darülfünun\'da matematik ve astronomi okuttu. "Âsâr-ı Bâkiye" ile İslam dünyasındaki matematik ve astronomi tarihini inceledi; matematik terimleri sözlüğü hazırladı.'},
+  {t:'Kerim Erim',y:'1894 – 1952',s:'icosa',d:'1919\'da Almanya\'da matematik doktorası alan ilk Türk olarak bilinir. İstanbul Üniversitesi\'nde modern matematik eğitiminin kurulmasında öncü rol oynadı.'},
+  {t:'Atatürk ve Geometri',y:'1936 – 1937',s:'triangle',d:'Mustafa Kemal Atatürk\'ün yazdığı "Geometri" kitabı açı, üçgen, kenar, çap, yarıçap, teğet gibi bugün kullandığımız Türkçe terimleri yerleştirdi.'},
+  {t:'Sıradaki isim',y:'Ekleyin',s:'empty',d:'Bu kaide boş: müzeye eklemek istediğiniz bir Türk matematikçiyi buraya yerleştirebilirsiniz.'}
+ ],
+ dunya:[
+  {t:'Öklid',y:'MÖ ~300',s:'dodeca',d:'13 kitaplık "Elemanlar" ile geometriyi aksiyomlardan ispatla kurdu. Kitap beş düzgün çokyüzlünün (Platon katıları) inşasıyla biter.'},
+  {t:'Harezmi',y:'~780 – 850',s:'balance',d:'Bağdat\'taki Beytü\'l-Hikme\'de çalıştı. "Cebir" kelimesi kitabının adından, "algoritma" kelimesi ise kendi adından gelir.'},
+  {t:'Fibonacci',y:'~1170 – 1250',s:'fib',d:'1202\'de yazdığı "Liber Abaci" ile Hint-Arap rakamlarını Avrupa\'ya tanıttı. 1, 1, 2, 3, 5, 8… dizisi onun tavşan probleminden doğar.'},
+  {t:'Leonhard Euler',y:'1707 – 1783',s:'euler',d:'e^(iπ) + 1 = 0 eşitliği, Königsberg köprüleri problemiyle graf teorisi ve çokyüzlüler için K − A + Y = 2 formülü onundur.'},
+  {t:'Carl F. Gauss',y:'1777 – 1855',s:'bell',d:'19 yaşında düzgün 17-genin cetvel ve pergelle çizilebildiğini gösterdi. Normal dağılımın çan eğrisi onun adıyla anılır.'},
+  {t:'August Möbius',y:'1790 – 1868',s:'mobius',d:'Tek yüzü ve tek kenarı olan Möbius şeridini 1858\'de tanımladı. Topolojinin en bilinen nesnelerinden biridir.'},
+  {t:'Emmy Noether',y:'1882 – 1935',s:'torus',d:'Modern soyut cebirin kurucularındandır. Noether teoremi, fizikteki her simetriye bir korunum yasasının karşılık geldiğini gösterir.'},
+  {t:'Maryam Mirzakhani',y:'1977 – 2017',s:'genus2',d:'2014\'te Fields Madalyası\'nı kazanan ilk kadın oldu. Hiperbolik yüzeylerin geometrisi ve modüli uzayları üzerine çalıştı.'}
+ ],
+ ogr:[
+  {t:'Sierpinski Piramidi',y:'Örnek öğrenci eseri',s:'sierp',d:'Her adımda kendini dört küçük kopyaya bölen dörtyüzlü. Üçüncü adımda 64 parça oluşur; hacim her adımda yarıya iner.'},
+  {t:'Fraktal Ağaç',y:'Örnek öğrenci eseri',s:'tree',d:'Her dal ikiye ayrılıyor ve %70 boyuna kısalıyor. Basit bir kuralın tekrarı, doğadaki ağaçlara benzeyen bir yapı üretiyor.'},
+  {t:'3B Lissajous Eğrisi',y:'Örnek öğrenci eseri',s:'liss',d:'x = sin 3t, y = sin 2t, z = cos 5t. Üç titreşimin frekans oranları eğrinin düğümlerini belirliyor.'},
+  {t:'Ayçiçeği Deseni',y:'Örnek öğrenci eseri',s:'phyllo',d:'Her tohum bir öncekinden 137,5° (altın açı) dönerek yerleşiyor. Sarmallar Fibonacci sayıları kadar çıkıyor.'},
+  {t:'Doğrulardan Eğri Yüzey',y:'Örnek öğrenci eseri',s:'hyper',d:'Tamamen düz çubuklardan oluşan hiperboloit. Aynı fikir soğutma kulelerinde ve Şuhov kulesinde kullanılır.'},
+  {t:'Hilbert Eğrisi',y:'Örnek öğrenci eseri',s:'hilbert',d:'Kesintisiz tek bir çizgi, her adımda kareyi daha sık doldurarak sonunda bütün alanı kaplıyor.'},
+  {t:'Altın Spiral Kabuğu',y:'Örnek öğrenci eseri',s:'shell',d:'Her turda altın oran kadar büyüyen bir spiral boyunca dizilmiş küreler; deniz kabuklarındaki büyüme biçimine benzer.'},
+  {t:'Senin eserin',y:'Ekleyin',s:'empty',d:'Öğrenciler kendi matematiksel eserlerinin adını, yapımcısını ve açıklamasını buraya ekleyebilir.'}
+ ]
+};
+
+const hallList=document.getElementById('hallList'),hud=document.getElementById('hud');
+hallList.innerHTML=HALLS.map((h,i)=>`<button data-h="${i}"><i style="background:${h.color}"></i>${h.name} · ${EX[h.id].length} eser</button>`).join('');
+hud.innerHTML=HALLS.map((h,i)=>`<button data-h="${i}"><i style="background:${h.color}"></i>${h.name}</button>`).join('')+'<button id="back">Giriş</button>';
+
+function wrap(ctx,text,maxW){const out=[];for(const para of text.split('\n')){let line='';for(const w of para.split(' ')){const t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t}out.push(line)}return out}
+function plaqueCanvas(ex,color){
+  const c=document.createElement('canvas');c.width=640;c.height=800;const g=c.getContext('2d');
+  g.fillStyle='#fbfaf6';g.fillRect(0,0,640,800);
+  g.fillStyle=color;g.fillRect(0,0,640,24);
+  g.fillStyle='#10213a';g.font='800 50px Lexend';
+  let y=100;for(const l of wrap(g,ex.t,560)){g.fillText(l,40,y);y+=58}
+  g.font='400 28px Lexend';g.fillStyle='#55657d';g.fillText(ex.y,40,y);y+=60;
+  g.font='400 30px Lexend';g.fillStyle='#1e2c42';
+  for(const l of wrap(g,ex.d,560)){g.fillText(l,40,y);y+=44}
+  return c;
+}
+function signCanvas(h){
+  const c=document.createElement('canvas');c.width=1024;c.height=256;const g=c.getContext('2d');
+  g.fillStyle=h.color;g.fillRect(0,0,1024,256);g.fillStyle=h.id==='ogr'?'#10213a':'#fff';
+  g.font='800 76px Lexend';g.textAlign='center';g.textBaseline='middle';g.fillText(h.name,512,128);return c;
+}
+
+function boot(){
+  const T=AFRAME.THREE;
+  const mat=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,metalness:.25,roughness:.4},o));
+  function param(fn,nu,nv){const p=[],idx=[];for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++){const v=fn(i/nu,j/nv);p.push(v.x,v.y,v.z)}
+    for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=i*(nv+1)+j,b=a+nv+1;idx.push(a,b,a+1,b,b+1,a+1)}
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setIndex(idx);g.computeVertexNormals();return g}
+  const tube=(pts,r,c,closed=false)=>new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts,closed),Math.max(64,pts.length*3),r,8,closed),mat(c));
+  const rod=(a,b,r,m)=>{const d=new T.Vector3().subVectors(b,a),L=d.length();const ms=new T.Mesh(new T.CylinderGeometry(r,r,L,6),m);ms.position.copy(a).addScaledVector(d,.5);ms.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());return ms};
+
+  const B={
+   knot:c=>new T.Mesh(new T.TorusKnotGeometry(.32,.1,160,18,2,3),mat(c)),
+   rings:c=>{const g=new T.Group();[[0,0],[Math.PI/2,0],[Math.PI/2,Math.PI/2],[.41,0]].forEach(([a,b],i)=>{const m=new T.Mesh(new T.TorusGeometry(.42-i*.02,.018,8,64),mat(i==3?'#f2b632':c));m.rotation.set(a,b,0);g.add(m)});g.add(new T.Mesh(new T.SphereGeometry(.1,24,16),mat('#1d4e89')));return g},
+   astro:c=>{const g=new T.Group();const d=new T.Mesh(new T.CylinderGeometry(.42,.42,.04,48),mat('#c9a24a',{metalness:.7}));d.rotation.x=Math.PI/2;g.add(d);
+     for(let i=0;i<24;i++){const a=i/24*Math.PI*2;const t=new T.Mesh(new T.BoxGeometry(.015,i%6?.05:.1,.02),mat('#10213a'));t.position.set(Math.cos(a)*.38,Math.sin(a)*.38,.03);t.rotation.z=a+Math.PI/2;g.add(t)}
+     const n=new T.Mesh(new T.BoxGeometry(.7,.03,.03),mat(c));n.position.z=.04;n.rotation.z=.6;g.add(n);return g},
+   vectors:c=>{const g=new T.Group();const m=new T.Matrix4().set(1,.35,0,0, 0,1,.3,0, .2,0,1,0, 0,0,0,1);
+     const box=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(.5,.5,.5)),new T.LineBasicMaterial({color:'#10213a'}));box.geometry.applyMatrix4(m);g.add(box);
+     [[1,0,0,'#c8372d'],[0,1,0,c],[0,0,1,'#f2b632']].forEach(([x,y,z,col])=>{const v=new T.Vector3(x,y,z).applyMatrix4(m).normalize();g.add(new T.ArrowHelper(v,new T.Vector3(-.25,-.25,-.25),.75,col,.14,.07))});return g},
+   book:c=>{const g=new T.Group();[-1,1].forEach(s=>{const p=new T.Mesh(new T.BoxGeometry(.4,.03,.55),mat(s<0?c:'#fbfaf6'));p.position.x=s*.2;p.rotation.z=-s*.25;p.position.y=.05;g.add(p)});
+     const sp=new T.Mesh(new T.CylinderGeometry(.03,.03,.55,12),mat('#1d4e89'));sp.rotation.x=Math.PI/2;g.add(sp);
+     const s=new T.Mesh(new T.OctahedronGeometry(.12),mat('#f2b632'));s.position.y=.35;g.add(s);return g},
+   icosa:c=>{const g=new T.Group();g.add(new T.Mesh(new T.IcosahedronGeometry(.38),mat(c,{flatShading:true})));return g},
+   triangle:c=>{const g=new T.Group();const geo=new T.TetrahedronGeometry(.42);g.add(new T.Mesh(geo,mat(c,{transparent:true,opacity:.45,flatShading:true})));
+     g.add(new T.LineSegments(new T.EdgesGeometry(geo),new T.LineBasicMaterial({color:'#10213a'})));return g},
+   empty:c=>{const g=new T.Group();const m=new T.Mesh(new T.TorusGeometry(.2,.03,8,40,Math.PI*1.4),mat(c));m.rotation.z=-.9;m.position.y=.12;g.add(m);
+     const d=new T.Mesh(new T.SphereGeometry(.05,12,8),mat(c));d.position.y=-.3;g.add(d);const st=new T.Mesh(new T.CylinderGeometry(.03,.03,.16,8),mat(c));st.position.y=-.1;g.add(st);return g},
+   dodeca:c=>{const geo=new T.DodecahedronGeometry(.4);const g=new T.Group();g.add(new T.Mesh(geo,mat(c,{flatShading:true})));g.add(new T.LineSegments(new T.EdgesGeometry(geo),new T.LineBasicMaterial({color:'#fff'})));return g},
+   balance:c=>{const g=new T.Group();const m=mat('#c9a24a',{metalness:.7});g.add(rod(new T.Vector3(0,-.4,0),new T.Vector3(0,.3,0),.02,m));
+     const bar=rod(new T.Vector3(-.4,.25,0),new T.Vector3(.4,.35,0),.015,m);g.add(bar);
+     [[-.4,.25,'x'],[.4,.35,'5']].forEach(([x,y],i)=>{const p=new T.Mesh(new T.CylinderGeometry(.14,.1,.04,24),mat(i?'#f2b632':c));p.position.set(x,y-.25,0);g.add(p);g.add(rod(new T.Vector3(x,y,0),new T.Vector3(x,y-.23,0),.005,m))});return g},
+   fib:c=>{const g=new T.Group();const F=[1,1,2,3,5,8,13,21],cols=[c,'#1d4e89','#f2b632','#c8372d'];
+     F.forEach((n,i)=>{const th=i*Math.PI/2,r=.012*Math.pow(1.618,i+1);const b=new T.Mesh(new T.BoxGeometry(n*.012+.02,n*.012+.02,n*.012+.02),mat(cols[i%4]));b.position.set(r*Math.cos(th),r*Math.sin(th),0);g.add(b)});
+     const sp=[];for(let i=0;i<=120;i++){const th=i/120*Math.PI*3.5,r=.012*Math.pow(1.618,th/(Math.PI/2)+1);sp.push(new T.Vector3(r*Math.cos(th),r*Math.sin(th),0))}
+     g.add(tube(sp,.01,'#10213a'));const w=new T.Group();g.position.set(.1,-.05,0);w.add(g);return w},
+   euler:c=>{const g=new T.Group();const geo=new T.IcosahedronGeometry(.4);g.add(new T.LineSegments(new T.EdgesGeometry(geo),new T.LineBasicMaterial({color:'#10213a'})));
+     const p=geo.attributes.position,seen={};for(let i=0;i<p.count;i++){const k=[p.getX(i),p.getY(i),p.getZ(i)].map(v=>v.toFixed(3)).join();if(seen[k])continue;seen[k]=1;const s=new T.Mesh(new T.SphereGeometry(.04,12,8),mat(c));s.position.set(p.getX(i),p.getY(i),p.getZ(i));g.add(s)}return g},
+   bell:c=>{const m=new T.Mesh(param((u,v)=>{const x=(u-.5)*1.1,z=(v-.5)*1.1;return new T.Vector3(x,.55*Math.exp(-(x*x+z*z)/.06)-.25,z)},48,48),mat(c,{side:T.DoubleSide}));return m},
+   mobius:c=>new T.Mesh(param((u,v)=>{const a=u*Math.PI*2,t=(v-.5)*.3,r=.35+t*Math.cos(a/2);return new T.Vector3(r*Math.cos(a),t*Math.sin(a/2),r*Math.sin(a))},96,8),mat(c,{side:T.DoubleSide})),
+   torus:c=>new T.Mesh(new T.TorusGeometry(.3,.13,32,64),mat(c)),
+   genus2:c=>{const g=new T.Group();[-.2,.2].forEach(x=>{const t=new T.Mesh(new T.TorusGeometry(.2,.09,24,48),mat(c));t.position.x=x;t.rotation.x=Math.PI/2;g.add(t)});return g},
+   sierp:c=>{const g=new T.Group();const geo=new T.TetrahedronGeometry(1);geo.rotateY(Math.PI/4);geo.rotateX(Math.atan(Math.SQRT2)-Math.PI/2);geo.rotateX(Math.PI);
+     const V=[[1,1,1],[-1,-1,1],[-1,1,-1],[1,-1,-1]].map(a=>new T.Vector3(...a));const m=mat(c,{flatShading:true});const base=new T.TetrahedronGeometry(1);
+     function rec(p,s,l){if(!l){const t=new T.Mesh(base,m);t.position.copy(p);t.scale.setScalar(s*1.73);g.add(t);return}V.forEach(v=>rec(p.clone().addScaledVector(v,s/2),s/2,l-1))}
+     rec(new T.Vector3(),.22,3);return g},
+   tree:c=>{const g=new T.Group();const m=mat('#8a5a2b'),lm=mat(c);
+     function br(a,dir,len,d){const b=a.clone().addScaledVector(dir,len);g.add(rod(a,b,.012*(d+1)*.6,d<2?lm:m));if(!d)return;
+       const ax=new T.Vector3(Math.random()-.5,0,Math.random()-.5).normalize();[[1,0],[ -1,Math.PI/2]].forEach(([s,rot])=>{const nd=dir.clone().applyAxisAngle(ax.clone().applyAxisAngle(dir,rot),s*.45);br(b,nd,len*.7,d-1)})}
+     br(new T.Vector3(0,-.45,0),new T.Vector3(0,1,0),.3,6);return g},
+   liss:c=>{const p=[];for(let i=0;i<=400;i++){const t=i/400*Math.PI*2;p.push(new T.Vector3(.4*Math.sin(3*t),.4*Math.sin(2*t),.4*Math.cos(5*t)))}return tube(p,.018,c,true)},
+   phyllo:c=>{const g=new T.Group();const ga=Math.PI*(3-Math.sqrt(5));for(let i=1;i<260;i++){const r=.028*Math.sqrt(i),a=i*ga;const s=new T.Mesh(new T.SphereGeometry(.018,8,6),mat(i%13?c:'#c8372d'));s.position.set(r*Math.cos(a),r*Math.sin(a),0);g.add(s)}g.rotation.x=-.5;const w=new T.Group();w.add(g);return w},
+   hyper:c=>{const g=new T.Group();const m=mat(c),N=28;for(let i=0;i<N;i++){const a=i/N*Math.PI*2,b=a+Math.PI*.7;g.add(rod(new T.Vector3(.38*Math.cos(a),-.4,.38*Math.sin(a)),new T.Vector3(.38*Math.cos(b),.4,.38*Math.sin(b)),.007,m))}
+     [-.4,.4].forEach(y=>{const r=new T.Mesh(new T.TorusGeometry(.38,.012,6,48),mat('#1d4e89'));r.rotation.x=Math.PI/2;r.position.y=y;g.add(r)});return g},
+   hilbert:c=>{function h(n){let pts=[[0,0]];function rot(nn,x,y,rx,ry){if(ry==0){if(rx==1){x=nn-1-x;y=nn-1-y}return[y,x]}return[x,y]}
+       const N=1<<n,out=[];for(let d=0;d<N*N;d++){let t=d,x=0,y=0;for(let s=1;s<N;s*=2){const rx=1&(t/2),ry=1&(t^rx);[x,y]=rot(s,x,y,rx,ry);x+=s*rx;y+=s*ry;t=Math.floor(t/4)}out.push([x,y])}return out}
+     const P=h(4),s=.8/15,g=new T.Group(),m=mat(c);for(let i=1;i<P.length;i++){g.add(rod(new T.Vector3(P[i-1][0]*s-.4,P[i-1][1]*s-.4,0),new T.Vector3(P[i][0]*s-.4,P[i][1]*s-.4,0),.009,m))}return g},
+   shell:c=>{const g=new T.Group();for(let i=0;i<70;i++){const th=i*.22,r=.03*Math.pow(1.618,th/(Math.PI/2))*.35;const s=new T.Mesh(new T.SphereGeometry(.012+r*.25,12,8),mat(i%2?c:'#fbfaf6'));s.position.set(r*Math.cos(th),r*Math.sin(th),i*.004-.14);g.add(s)}return g}
+  };
+
+  AFRAME.registerComponent('mathobj',{schema:{s:{},c:{}},init(){const o=(B[this.data.s]||B.icosa)(this.data.c);this.el.setObject3D('mesh',o)},tick(t,dt){this.el.object3D.rotation.y+=dt*.0004}});
+  AFRAME.registerComponent('canvas-tex',{schema:{key:{}},init(){const c=CANV[this.data.key];this.el.addEventListener('loaded',()=>this.apply(c));this.apply(c)},
+    apply(c){const m=this.el.getObject3D('mesh');if(!m)return;const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;m.material=new T.MeshBasicMaterial({map:t})}});
+
+  const keys={};
+  addEventListener('keydown',e=>keys[e.code]=1);addEventListener('keyup',e=>keys[e.code]=0);
+  AFRAME.registerComponent('mover',{init(){this.stick=0;this.dir=new T.Vector3();
+      this.el.sceneEl.addEventListener('thumbstickmoved',e=>{this.stick=-e.detail.y;this.strafe=e.detail.x});this.strafe=0},
+    tick(t,dt){const cam=this.el.querySelector('[camera]').object3D;let f=(keys.KeyW||keys.ArrowUp||touch.f?1:0)-(keys.KeyS||keys.ArrowDown||touch.b?1:0)+(Math.abs(this.stick)>.15?this.stick:0);
+      let s=(keys.KeyD?1:0)-(keys.KeyA?1:0)+(Math.abs(this.strafe)>.15?this.strafe:0);if(keys.ArrowLeft||keys.ArrowRight){const L=this.el.querySelector('[look-controls]').components['look-controls'];if(L)L.yawObject.rotation.y+=(keys.ArrowLeft?1:-1)*dt*.002}
+      if(!f&&!s)return;cam.getWorldDirection(this.dir);this.dir.y=0;this.dir.normalize().negate();const right=new T.Vector3(-this.dir.z,0,this.dir.x);
+      const p=this.el.object3D.position,ox=p.x,sp=dt*.0035;p.x+=(this.dir.x*f+right.x*s)*sp;p.z+=(this.dir.z*f+right.z*s)*sp;
+      p.x=Math.max(-26.3,Math.min(26.3,p.x));p.z=Math.max(-7.3,Math.min(7.3,p.z));
+      for(const w of[-9,9])if((ox-w)*(p.x-w)<=0&&Math.abs(p.z)>1.2)p.x=ox;
+      for(const w of[-9,9])if(Math.abs(p.x-w)<.4&&Math.abs(p.z)>1.2)p.x=ox}});
+
+  const CANV={};let html='';
+  const wall=(x,y,z,w,h,d,c)=>`<a-box position="${x} ${y} ${z}" width="${w}" height="${h}" depth="${d}" color="${c}"></a-box>`;
+  const H=5,W='#e2e6ec';
+  html+=`<a-plane rotation="-90 0 0" width="56" height="22" color="#cfc6b8"></a-plane>`;
+  html+=`<a-plane rotation="90 0 0" position="0 ${H} 0" width="56" height="22" color="#f7f8fa"></a-plane>`;
+  html+=wall(0,H/2,-10.1,56,H,.2,W)+wall(0,H/2,10.1,56,H,.2,W)+wall(-27.1,H/2,0,.2,H,20.4,W)+wall(27.1,H/2,0,.2,H,20.4,W);
+  for(const x of[-9,9]){html+=wall(x,H/2,-5.75,.3,H,8.5,W)+wall(x,H/2,5.75,.3,H,8.5,W)+wall(x,H-.6,0,.3,1.2,3,W)}
+  HALLS.forEach((h,hi)=>{
+    html+=`<a-plane rotation="-90 0 0" position="${h.x} .01 0" width="17.4" height="19.6" color="${h.color}" opacity=".18"></a-plane>`;
+    html+=`<a-box position="${h.x} .06 -9.95" width="17.6" height=".12" depth=".1" color="${h.color}"></a-box><a-box position="${h.x} .06 9.95" width="17.6" height=".12" depth=".1" color="${h.color}"></a-box>`;
+    CANV['s'+hi]=signCanvas(h);
+    for(const ry of[90,-90])html+=`<a-plane canvas-tex="key:s${hi}" position="${h.x+(ry>0?-.02:.02)} 4.1 0" rotation="0 ${ry} 0" width="5" height="1.25"></a-plane>`;
+    html+=`<a-light type="point" position="${h.x} 4.6 0" intensity="0.55" distance="22" color="#fff"></a-light>`;
+    EX[h.id].forEach((ex,i)=>{const north=i<4,x=h.x+[-6,-2,2,6][i%4],zw=north?-9.98:9.98,zp=north?-8.3:8.3,ry=north?0:180,key=h.id+i;
+      CANV[key]=plaqueCanvas(ex,h.color);
+      html+=`<a-plane class="hit" data-k="${h.id}|${i}" canvas-tex="key:${key}" position="${x} 2.25 ${zw+(north?.02:-.02)}" rotation="0 ${ry} 0" width="1.6" height="2"></a-plane>`;
+      html+=`<a-cylinder position="${x} .5 ${zp}" radius=".42" height="1" color="#fbfaf6"></a-cylinder><a-cylinder position="${x} 1.01 ${zp}" radius=".46" height=".04" color="${h.color}"></a-cylinder>`;
+      html+=`<a-entity class="hit" data-k="${h.id}|${i}" position="${x} 1.65 ${zp}" mathobj="s:${ex.s};c:${h.id==='ogr'?'#e0a21f':h.color}"></a-entity>`;
+    });
+  });
+  html+=`<a-entity light="type:ambient;intensity:.55"></a-entity><a-entity light="type:directional;intensity:.55" position="2 6 3"></a-entity><a-sky color="#dfe6ee"></a-sky>`;
+  html+=`<a-entity id="rig" mover position="-24 0 0"><a-entity id="cam" camera position="0 1.6 0" look-controls="pointerLockEnabled:false;magicWindowTrackingEnabled:false"></a-entity>
+    <a-entity laser-controls="hand:right" raycaster="objects:.hit;far:12"></a-entity><a-entity laser-controls="hand:left" raycaster="objects:.hit;far:12"></a-entity></a-entity>`;
+  document.getElementById('stage').innerHTML=`<a-scene renderer="antialias:true;colorManagement:true" cursor="rayOrigin:mouse" raycaster="objects:.hit" vr-mode-ui="enabled:true" xr-mode-ui="enabled:true" loading-screen="enabled:false">${html}</a-scene>`;
+  const scene=document.querySelector('a-scene');
+  scene.addEventListener('loaded',()=>{document.getElementById('load').remove();
+    scene.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.hit');if(!t)return;const[k,i]=t.dataset.k.split('|');const ex=EX[k][+i];
+      document.getElementById('iT').textContent=ex.t;document.getElementById('iY').textContent=ex.y;document.getElementById('iD').textContent=ex.d;document.getElementById('info').style.display='block'})});
+  window.goHall=i=>{const rig=document.getElementById('rig');rig.object3D.position.set(HALLS[i].x-6,0,0);const L=document.getElementById('cam').components['look-controls'];if(L){L.yawObject.rotation.y=-Math.PI/2;L.pitchObject.rotation.x=0}};
+}
+
+const intro=document.getElementById('intro');
+function enter(i){intro.style.display='none';hud.style.display='flex';document.getElementById('pad').style.display=matchMedia('(pointer:coarse)').matches?'flex':'none';if(window.goHall)goHall(i)}
+hallList.addEventListener('click',e=>{const b=e.target.closest('button');if(b)enter(+b.dataset.h)});
+document.getElementById('go').addEventListener('click',()=>enter(0));
+hud.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='back'){intro.style.display='grid';hud.style.display='none';document.getElementById('pad').style.display='none';return}goHall(+b.dataset.h)});
+document.getElementById('iX').addEventListener('click',()=>document.getElementById('info').style.display='none');
+for(const[id,k]of[['fw','f'],['bw','b']]){const b=document.getElementById(id);b.addEventListener('pointerdown',e=>{e.preventDefault();touch[k]=1});for(const ev of['pointerup','pointerleave','pointercancel'])b.addEventListener(ev,()=>touch[k]=0)}
+(document.fonts?Promise.race([document.fonts.load('800 50px Lexend'),new Promise(r=>setTimeout(r,2500))]):Promise.resolve()).then(()=>{if(window.AFRAME)boot();else document.getElementById('load').textContent='3D kütüphane yüklenemedi; sayfayı yenileyin.'});
+}
+</script>
+</body>
+</html>

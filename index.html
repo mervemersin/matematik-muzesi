@@ -48,7 +48,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
   <div>
    <div class="brand"><b>π</b>Sanal Matematik Müzesi</div>
    <h1>Matematiğin izinde bir yürüyüş</h1>
-   <p class="lead">Semerkant'taki rasathaneden bugünün sınıflarına uzanan üç salon. Her eserin yanında dönen bir matematik heykeli ve kısa bir hikâye sizi bekliyor.</p>
+   <p class="lead">Semerkant'taki rasathaneden bugünün sınıflarına uzanan üç salon ve altı odalı bir canlı heykeller galerisi. Her eserin yanında dönen bir matematik heykeli ve kısa bir hikâye sizi bekliyor.</p>
    <div class="halls" id="hallList"></div>
    <button id="go">Müzeye gir</button>
    <div class="how">
@@ -110,6 +110,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
  <li><b>Bilgisayar:</b> W A S D ya da ok tuşlarıyla yürüyün, fareyi sürükleyerek etrafa bakın. Zemine tıklayınca oraya yürürsünüz, bir esere tıklayınca bilgisi açılır.</li>
  <li><b>Telefon:</b> Ekranı sürükleyerek bakın. Zeminde bir noktaya dokunun ya da sol alttaki oklarla yürüyün.</li>
  <li><b>VR gözlük:</b> Sol çubukla yürüyün, sağ çubukla 30° dönün. Kolu zemine doğrultup tetiğe basarsanız oraya gidersiniz. A ya da X düğmesi sizi sıradaki salona götürür.</li>
+ <li>Canlı heykeller lobinin arkasındaki koridorda, altı ayrı odada. Lobide arkanızı dönüp altın çerçeveli kapıdan girin ya da üstteki Canlı Heykeller düğmesine basın.</li>
  <li>Sağ üstteki kat planında bir salona dokunarak oraya geçebilirsiniz.</li>
 </ul><button id="hX">Anladım</button></div></div>
 <div id="load">Müze hazırlanıyor…</div>
@@ -129,7 +130,7 @@ const EX={
   {t:'Uluğ Bey',y:'1394 – 1449',f:'Astronomi · Trigonometri',k:'sin 1° ≈ 0,017452406437',s:'ulug',d:'Semerkant\'ta dönemin en büyük rasathanesini kurdurdu. Hazırlattığı Zîc-i Uluğ Bey, binden fazla yıldızın konumunu veren bir katalogdur. Rasathanede sin 1° değeri çok yüksek bir hassasiyetle hesaplandı.'},
   {t:'Ali Kuşçu',y:'1403 – 1474',f:'Astronomi · Aritmetik',k:'Risâle-i Fethiyye · 1473',s:'rings',d:'Uluğ Bey Rasathanesi\'nde yetişti. Fatih Sultan Mehmet\'in davetiyle İstanbul\'a gelip Ayasofya Medresesi\'nde ders verdi. Aritmetik ve astronomi kitapları Osmanlı medreselerinde yüzyıllarca okutuldu.'},
   {t:'Takiyüddin',y:'1526 – 1585',f:'Trigonometri · Mekanik',k:'Ondalık trigonometri cetvelleri',s:'astro',d:'1577\'de İstanbul Rasathanesi\'ni kurdu. Trigonometri cetvellerinde ondalık kesirleri kullanan ilk bilginlerdendir. Mekanik saatler ve gözlem aletleri tasarladı.'},
-  {t:'Gelenbevi İsmail Efendi',y:'1730 – 1790/91',f:'Logaritma · Geometri',k:'log(a · b) = log a + log b',s:'icosa',dio:'ottoman',d:'Mühendishane\'de geometri hocasıydı. Logaritmayı 1614\'te İskoç matematikçi John Napier buldu; Gelenbevi 1787\'de tamamladığı Logaritma Şerhi ile bu yöntemi Osmanlı\'ya tanıtan bilginlerden biri oldu.'},
+  {t:'Gelenbevi İsmail Efendi',y:'1730 – 1790/91',f:'Logaritma · Geometri',k:'log(a · b) = log a + log b',s:'loggraph',d:'Mühendishane\'de geometri hocasıydı. Logaritmayı 1614\'te İskoç matematikçi John Napier buldu; Gelenbevi 1787\'de tamamladığı Logaritma Şerhi ile bu yöntemi Osmanlı\'ya tanıtan bilginlerden biri oldu.'},
   {t:'Hüseyin Tevfik Paşa',y:'1832 – 1901',f:'Lineer cebir',k:'Linear Algebra · 1882',s:'vectors',d:'1882\'de İstanbul\'da İngilizce yayımladığı Linear Algebra kitabında üç boyutlu vektörler için özgün bir cebir geliştirdi. Vidinli Tevfik Paşa olarak da bilinir.'},
   {t:'Mehmet Nadir',y:'1856 – 1927',f:'Sayılar teorisi',k:'Tam sayılı denklemler',s:'nadir',d:'Osmanlı\'nın son döneminde sayılar teorisi ve tam sayılı denklemler üzerine çalıştı. Kendi bulduğu problemleri ve çözümlerini yayımlayarak bu alana ilgiyi artırdı.'},
   {t:'Salih Zeki',y:'1864 – 1921',f:'Bilim tarihi',k:'Âsâr-ı Bâkiye · 1913',s:'book',d:'Darülfünun\'da matematik ve astronomi okuttu. Âsâr-ı Bâkiye adlı eserinde İslam dünyasındaki matematik ve astronomi tarihini inceledi, matematik terimleri sözlüğü hazırladı.'},
@@ -147,7 +148,7 @@ const EX={
   {t:'Öklid',y:'MÖ ~300',f:'Geometri',k:'Elemanlar · 13 kitap',s:'dodeca',d:'Elemanlar ile geometriyi birkaç aksiyomdan ispatla kurdu. Kitap, beş düzgün çokyüzlünün (Platon katıları) inşasıyla biter ve iki bin yıl ders kitabı olarak okutuldu.'},
   {t:'Arşimet',y:'MÖ ~287 – 212',f:'Geometri · Mekanik',k:'223/71 < π < 22/7',s:'archi',d:'Çokgenlerle çemberi sıkıştırarak π için çok iyi sınırlar buldu. Bir kürenin hacminin, onu saran silindirin hacminin üçte ikisi olduğunu gösterdi.'},
   {t:'Hypatia',y:'~360 – 415',f:'Geometri · Astronomi',k:'Konik kesitler',s:'conic',d:'İskenderiye\'de matematik ve felsefe öğretti. Diophantus\'un Aritmetik\'i ve Apollonius\'un Konikler\'i üzerine şerhler yazdığı bilinir.'},
-  {t:'Harezmi',y:'~780 – 850',f:'Cebir',k:'x^{2} + 10x = 39',s:'balance',dio:'baghdad',d:'Bağdat\'taki Beytü\'l-Hikme\'de çalıştı. Kitabının adındaki "el-cebr" kelimesi cebire, kendi adı ise "algoritma" kelimesine dönüştü.'},
+  {t:'Harezmi',y:'~780 – 850',f:'Cebir',k:'x^{2} + 10x = 39',s:'balance',d:'Bağdat\'taki Beytü\'l-Hikme\'de çalıştı. Kitabının adındaki "el-cebr" kelimesi cebire, kendi adı ise "algoritma" kelimesine dönüştü.'},
   {t:'Ömer Hayyam',y:'1048 – 1131',f:'Cebir · Takvim',k:'x^{3} + ax = b',s:'cubic',d:'Üçüncü dereceden denklemleri konik kesitlerin kesişimiyle geometrik olarak çözdü. Çok hassas Celali takviminin hazırlanmasında görev aldı.'},
   {t:'Fibonacci',y:'~1170 – 1250',f:'Aritmetik',k:'F_{n} = F_{n−1} + F_{n−2}',s:'fib',d:'1202\'de yazdığı Liber Abaci ile Hint-Arap rakamlarını Avrupa\'ya tanıttı. 1, 1, 2, 3, 5, 8… dizisi kitaptaki tavşan probleminden doğar.'},
   {t:'René Descartes',y:'1596 – 1650',f:'Analitik geometri',k:'(x, y)',s:'coord',d:'1637\'de yayımladığı La Géométrie ile geometri ve cebiri birleştirdi. Bugün kullandığımız koordinat sistemi onun adıyla Kartezyen diye anılır.'},
@@ -174,7 +175,6 @@ const EX={
   {t:'Hilbert Eğrisi',y:'Örnek öğrenci eseri',f:'Topoloji',k:'4^{n} kare',s:'hilbert',d:'Kesintisiz tek bir çizgi, her adımda kareyi daha sık doldurarak sonunda bütün alanı kaplıyor.'},
   {t:'Platon Katıları',y:'Örnek öğrenci eseri',f:'Geometri',k:'K − A + Y = 2',s:'platonic',d:'Bütün yüzleri aynı düzgün çokgen olan yalnızca beş cisim vardır. Hepsinde köşe, ayrıt ve yüz sayıları Euler formülünü sağlar.'},
   {t:'Altın Spiral Kabuğu',y:'Örnek öğrenci eseri',f:'Altın oran',k:'φ ≈ 1,618',s:'shell',d:'Her çeyrek turda altın oran kadar büyüyen bir spiral boyunca dizilmiş küreler. Deniz kabuklarındaki büyüme biçimine benzer.'},
-  {t:'Atölyede bir öğrenci',y:'Örnek canlı heykel',f:'Model yapımı',k:'20^{n} küp',s:'menger',dio:'class',d:'Bir öğrenci Menger süngerinin modelini hazırlarken notlarına Sierpinski üçgenini çiziyor. Bu köşede öğrencilerin kendi çalışmalarının başındaki canlı heykelleri yer alabilir.'},
   {t:'Senin eserin',y:'Ekleyin',f:'Boş kaide',k:'?',s:'empty',d:'Öğrenciler kendi matematiksel eserlerinin adını, yapımcısını ve açıklamasını buraya ekleyebilir.'}
  ]
 };
@@ -261,15 +261,53 @@ function squareCanvas(){return cv(512,380,(g,w,h)=>{g.fillStyle='#efe2c4';g.fill
  g.font=`700 24px ${FONT}`;g.fillText('x² + 10x = 39',320,90);g.fillText('(x + 5)² = 64',320,140);g.fillText('x = 3',320,190)})}
 function sierpCanvas(){return cv(512,380,(g,w,h)=>{g.fillStyle='#fbfbf7';g.fillRect(0,0,w,h);g.strokeStyle='rgba(60,120,200,.18)';for(let x=0;x<w;x+=20){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}for(let y=0;y<h;y+=20){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
  g.fillStyle='#2f5d9a';const t=(x,y,s,l)=>{if(!l){g.beginPath();g.moveTo(x,y);g.lineTo(x+s,y);g.lineTo(x+s/2,y-s*.866);g.closePath();g.fill();return}t(x,y,s/2,l-1);t(x+s/2,y,s/2,l-1);t(x+s/4,y-s*.433,s/2,l-1)};t(80,340,350,4)})}
+
+const ROOM_INFO=[
+ {t:'Uluğ Bey',y:'1394 – 1449',f:'Semerkant Rasathanesi · 1420\'ler',k:'sin 1° ≈ 0,017452406437',d:'Semerkant Rasathanesi\'nde yıldızların konumu, yerin altına doğru inen dev bir mermer yayla (Fahri sekstantı) ölçülürdü. Uluğ Bey burada binden fazla yıldızı içeren Zîc-i Uluğ Bey kataloğunu hazırlattı.'},
+ {t:'Takiyüddin',y:'1526 – 1585',f:'İstanbul Rasathanesi · 1577',k:'Ondalık trigonometri cetvelleri',d:'Tophane sırtlarında kurduğu rasathanede gök cisimlerini büyük halkalı aletlerle ölçtü. Mekanik saatler üzerine bir kitap yazdı ve trigonometri cetvellerinde ondalık kesirleri kullandı.'},
+ {t:'Gelenbevi İsmail Efendi',y:'1730 – 1790/91',f:'Mühendishane · 1787',k:'log(a · b) = log a + log b',d:'Mum ışığında Logaritma Şerhi üzerinde çalışıyor. Logaritmayı 1614\'te İskoç matematikçi John Napier buldu; Gelenbevi bu yöntemi Osmanlı\'ya tanıtan bilginlerden biri oldu ve Mühendishane\'de geometri okuttu.'},
+ {t:'Harezmi',y:'~780 – 850',f:'Bağdat, Beytü\'l-Hikme · ~820',k:'x^{2} + 10x = 39',d:'Beytü\'l-Hikme\'de cebir kitabını yazıyor. Masasındaki kâğıtta x² + 10x = 39 denklemini kare tamamlayarak çözüyor: (x + 5)² = 64, yani x = 3.'},
+ {t:'Cahit Arf',y:'1910 – 1997',f:'İstanbul Üniversitesi · 1950\'ler',k:'Arf(q) = Σ q(a_{i}) q(b_{i})',d:'Kara tahtaya kendi adını taşıyan Arf değişmezini yazıyor. Bu değişmez cebirde ve düğüm teorisinde kullanılır; örneğin yonca düğümünün Arf değişmezi 1\'dir.'},
+ {t:'Atölyede bir öğrenci',y:'Örnek canlı heykel',f:'Okul atölyesi · bugün',k:'20^{n} küp',d:'Bir öğrenci Menger süngerinin modelini hazırlarken notlarına Sierpinski üçgenini çiziyor. Bu odaya öğrencilerin kendi çalışmalarının başındaki canlı heykelleri eklenebilir.'}];
+EX.room=ROOM_INFO;
+const WING={z0:9,RW:7,RD:6.5,RH:4.6,CW:3.2};WING.L=ROOM_INFO.length/2*WING.RW+1;
+const roomZ=i=>WING.z0+.5+WING.RW/2+Math.floor(i/2)*WING.RW,roomSide=i=>i%2?-1:1;
+function stars(g,w,h,n,y1){for(let i=0;i<n;i++){const x=Math.random()*w,y=Math.random()*y1,r=Math.random()*1.8+.4;g.fillStyle=`rgba(255,250,235,${.4+Math.random()*.6})`;g.beginPath();g.arc(x,y,r,0,7);g.fill()}}
+function backTimurid(){return cv(1400,920,(g,w,h)=>{g.fillStyle='#c9a77a';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=28)for(let x=(y/28)%2*30;x<w;x+=60){g.fillStyle=`rgba(120,80,40,${.08+((x*7+y)%5)*.02})`;g.fillRect(x,y,58,26)}
+ archPath(g,300,1100,60,800);const sk=g.createLinearGradient(0,60,0,800);sk.addColorStop(0,'#081430');sk.addColorStop(1,'#2a4778');g.save();g.clip();g.fillStyle=sk;g.fillRect(300,60,800,740);stars(g,1400,900,420,800);g.fillStyle='#f4ecd0';g.beginPath();g.arc(880,230,40,0,7);g.fill();g.fillStyle='#0d1c3c';g.beginPath();g.arc(898,220,38,0,7);g.fill();
+ g.strokeStyle='rgba(255,240,200,.35)';g.lineWidth=2;g.beginPath();[[420,300],[500,260],[580,320],[650,280],[720,350]].forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();g.restore();
+ g.strokeStyle='#2bb3a8';g.lineWidth=34;archPath(g,300,1100,60,800);g.stroke();g.strokeStyle='#1d4e89';g.lineWidth=12;archPath(g,300,1100,60,800);g.stroke();
+ tileBand(g,800,920,w,'#1d4e89','#2bb3a8')})}
+function backObservatory(){return cv(1400,920,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#efe2c8');gr.addColorStop(1,'#d4bf98');g.fillStyle=gr;g.fillRect(0,0,w,h);
+ for(const x0 of[160,880]){archPath(g,x0,x0+360,120,640);const sk=g.createLinearGradient(0,120,0,640);sk.addColorStop(0,'#8fc3e8');sk.addColorStop(.7,'#dcecf5');sk.addColorStop(1,'#f6e7c8');g.save();g.clip();g.fillStyle=sk;g.fillRect(x0,120,360,520);
+  g.fillStyle='#4f7fa6';g.fillRect(x0,520,360,120);g.fillStyle='#8a9a8a';g.beginPath();g.moveTo(x0,520);for(let x=0;x<=360;x+=20)g.lineTo(x0+x,505-18*Math.sin(x/50+x0));g.lineTo(x0+360,520);g.fill();
+  g.fillStyle='#6b5a4a';g.beginPath();g.arc(x0+250,520,30,Math.PI,0);g.fill();g.fillRect(x0+300,440,7,80);g.restore();g.strokeStyle='#6b4a2c';g.lineWidth=18;archPath(g,x0,x0+360,120,640);g.stroke()}
+ g.fillStyle='#6b4a2c';g.fillRect(590,300,220,12);g.fillRect(590,460,220,12);g.strokeStyle='#c9a24a';g.lineWidth=5;g.beginPath();g.arc(650,250,40,0,7);g.stroke();g.beginPath();g.arc(740,410,40,Math.PI,2*Math.PI);g.stroke();g.beginPath();g.moveTo(700,460);g.lineTo(700,380);g.lineTo(760,380);g.stroke();
+ tileBand(g,780,900,w,'#1d4e89','#c8372d')})}
+function backOffice(){return cv(1400,920,(g,w,h)=>{g.fillStyle='#efe6d2';g.fillRect(0,0,w,h);g.fillStyle='#6b4a2c';g.fillRect(0,600,w,320);for(let x=0;x<w;x+=140){g.fillStyle='rgba(0,0,0,.15)';g.fillRect(x,600,4,320);g.strokeStyle='rgba(255,255,255,.08)';g.strokeRect(x+20,630,100,250)}
+ g.fillStyle='#cfe4f2';g.fillRect(120,120,300,380);g.strokeStyle='#f7f3ea';g.lineWidth=14;g.strokeRect(120,120,300,380);g.beginPath();g.moveTo(270,120);g.lineTo(270,500);g.moveTo(120,310);g.lineTo(420,310);g.stroke();
+ g.fillStyle='#8a6a4a';g.fillRect(560,170,200,140);g.fillStyle='#f4ecd8';g.fillRect(575,185,170,110);g.fillStyle='#3a2a1a';g.font=`700 20px ${FONT}`;g.fillText('Diploma',615,245);
+ g.fillStyle='#5a3a24';g.fillRect(940,80,380,520);for(const y of[200,320,440,580]){g.fillStyle='#3e2818';g.fillRect(950,y,360,12);books(g,960,1300,y,100)}
+ const lg=g.createRadialGradient(270,300,10,270,300,600);lg.addColorStop(0,'rgba(255,240,210,.35)');lg.addColorStop(1,'rgba(255,240,210,0)');g.fillStyle=lg;g.fillRect(0,0,w,h)})}
+function sideWall(top,bot,dado,band){return cv(512,340,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,top);gr.addColorStop(1,bot);g.fillStyle=gr;g.fillRect(0,0,w,h);g.fillStyle=dado;g.fillRect(0,h*.74,w,h*.26);g.fillStyle='rgba(0,0,0,.2)';g.fillRect(0,h*.74,w,4);
+ if(band)tileBand(g,h*.74-34,h*.74,w,band[0],band[1]);const lg=g.createRadialGradient(w/2,0,10,w/2,0,w*.8);lg.addColorStop(0,'rgba(255,225,170,.35)');lg.addColorStop(1,'rgba(255,225,170,0)');g.fillStyle=lg;g.fillRect(0,0,w,h)})}
+function stoneFloor(c1,c2){return cv(512,512,(g,w,h)=>{for(let y=0;y<h;y+=64)for(let x=0;x<w;x+=64){g.fillStyle=((x+y)/64)%2?c1:c2;g.fillRect(x,y,64,64);g.fillStyle='rgba(0,0,0,.12)';g.fillRect(x,y,64,2);g.fillRect(x,y,2,64)}for(let i=0;i<5000;i++){g.fillStyle=`rgba(0,0,0,${Math.random()*.05})`;g.fillRect(Math.random()*w,Math.random()*h,2,2)}})}
+function starMap(){return cv(256,256,(g,w,h)=>{g.fillStyle='#14244a';g.fillRect(0,0,w,h);stars(g,w,h,140,h);g.strokeStyle='#c9a24a';g.lineWidth=2;g.beginPath();g.arc(128,128,110,0,7);g.stroke();g.beginPath();g.moveTo(18,128);g.lineTo(238,128);g.moveTo(128,18);g.lineTo(128,238);g.stroke()})}
+function globeTex(){return cv(512,256,(g,w,h)=>{g.fillStyle='#1b2f5c';g.fillRect(0,0,w,h);stars(g,w,h,260,h);g.strokeStyle='rgba(201,162,74,.8)';g.lineWidth=2;for(let x=0;x<w;x+=64){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}g.beginPath();g.moveTo(0,h/2);g.lineTo(w,h/2);g.stroke()})}
+function dialTex(){return cv(256,256,(g,w,h)=>{g.fillStyle='#f2e6c8';g.fillRect(0,0,w,h);g.strokeStyle='#3a2a1a';g.lineWidth=3;g.beginPath();g.arc(128,128,110,0,7);g.stroke();for(let i=0;i<12;i++){const a=i/12*Math.PI*2;g.beginPath();g.moveTo(128+92*Math.cos(a),128+92*Math.sin(a));g.lineTo(128+108*Math.cos(a),128+108*Math.sin(a));g.stroke()}g.lineWidth=6;g.beginPath();g.moveTo(128,128);g.lineTo(128,60);g.moveTo(128,128);g.lineTo(175,140);g.stroke()})}
+function arfBoard(){return cv(1000,680,(g,w,h)=>{g.fillStyle='#24443b';g.fillRect(0,0,w,h);g.fillStyle='rgba(255,255,255,.04)';for(let i=0;i<60;i++)g.fillRect(Math.random()*w,Math.random()*h,120,3);g.fillStyle='rgba(255,255,255,.9)';g.strokeStyle='rgba(255,255,255,.88)';g.lineWidth=5;
+ formula(g,'Arf(q) = Σ q(a_{i}) q(b_{i})  (mod 2)',500,120,52,900);formula(g,'q(x + y) = q(x) + q(y) + ⟨x, y⟩',500,220,44,900);
+ g.beginPath();for(let t=0;t<=Math.PI*2+.05;t+=.05){const x=Math.sin(t)+2*Math.sin(2*t),y=Math.cos(t)-2*Math.cos(2*t);g.lineTo(300+x*55,470+y*55)}g.stroke();g.textAlign='left';g.font=`700 44px ${FONT}`;g.fillText('Arf(yonca düğümü) = 1',470,480)})}
 function envCanvas(){const c=document.createElement('canvas');c.width=1024;c.height=512;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,0,512);
  gr.addColorStop(0,'#14161c');gr.addColorStop(.45,'#5a5d66');gr.addColorStop(.52,'#c9c2b5');gr.addColorStop(.6,'#3b3d44');gr.addColorStop(1,'#1c1d22');g.fillStyle=gr;g.fillRect(0,0,1024,512);
- g.fillStyle='#fffaf0';for(let i=0;i<6;i++){g.fillRect(i*170+20,40+i%2*18,120,6)}g.fillStyle='rgba(255,240,215,.8)';g.beginPath();g.ellipse(512,90,120,40,0,0,7);g.fill();return c}
+ g.fillStyle='#ffe2b5';for(let i=0;i<6;i++){g.fillRect(i*170+20,40+i%2*18,120,6)}g.fillStyle='rgba(255,240,215,.8)';g.beginPath();g.ellipse(512,90,120,40,0,0,7);g.fill();return c}
 
 HALLS.forEach(h=>h.L=4+Math.ceil(EX[h.id].length/2)*SP);
 
 const hallList=document.getElementById('hallList'),chips=document.getElementById('chips');
 hallList.innerHTML=HALLS.map((h,i)=>`<button data-h="${i}"><i style="background:${h.accent}"></i><div><strong>${h.name}</strong><span>${h.sub}</span></div><em>${EX[h.id].filter(e=>e.s!=='empty').length} eser</em></button>`).join('');
-chips.innerHTML=`<button class="chip" data-h="-1"><i style="background:#fff"></i>Lobi</button>`+HALLS.map((h,i)=>`<button class="chip" data-h="${i}"><i style="background:${h.accent}"></i><b class="full">${h.name}</b><b class="short">${h.name.split(' ')[0]}</b></button>`).join('')+`<button class="chip" data-h="-2"><i style="background:#1d4e89"></i>Atayurt</button><button class="chip" id="hb" aria-label="Yardım">?</button><button class="chip" id="back">Çıkış</button>`;
+hallList.innerHTML+=`<button data-h="-3"><i style="background:#c9a24a"></i><div><strong>Canlı Heykeller</strong><span>Altı ayrı odada, çalışırken</span></div><em>6 oda</em></button>`;
+chips.innerHTML=`<button class="chip" data-h="-1"><i style="background:#fff"></i>Lobi</button>`+HALLS.map((h,i)=>`<button class="chip" data-h="${i}"><i style="background:${h.accent}"></i><b class="full">${h.name}</b><b class="short">${h.name.split(' ')[0]}</b></button>`).join('')+`<button class="chip" data-h="-3"><i style="background:#c9a24a"></i><b class="full">Canlı Heykeller</b><b class="short">Heykeller</b></button><button class="chip" data-h="-2"><i style="background:#1d4e89"></i>Atayurt</button><button class="chip" id="hb" aria-label="Yardım">?</button><button class="chip" id="back">Çıkış</button>`;
 
 /* ---------- canvas helpers ---------- */
 const FONT='Manrope, system-ui, sans-serif';
@@ -375,6 +413,7 @@ function boot(){
   calc:c=>{const g=G(),f=x=>.15+.25*Math.sin(x*3)+.1;const p=[];for(let x=-.42;x<=.42;x+=.02)p.push(V(x,f(x)-.2,0));g.add(tube(p,.012,c));
    for(let i=0;i<10;i++){const x=-.4+i*.08+.04,h=f(x);g.add(at(new T.Mesh(new T.BoxGeometry(.07,h,.04),mat('#f4b740',{transparent:true,opacity:.7})),x,h/2-.2,0))}
    const x0=.05,s=.75*Math.cos(x0*3);g.add(rod(V(x0-.25,f(x0)-.2-s*.25,0),V(x0+.25,f(x0)-.2+s*.25,0),.006,mat('#e0564b')));return g},
+  loggraph:c=>{const g=G(),w=mat('#fff');g.add(rod(V(-.42,-.3,0),V(.42,-.3,0),.005,w),rod(V(-.4,-.42,0),V(-.4,.42,0),.005,w));const p=[];for(let x=.06;x<=10;x*=1.08)p.push(V(-.4+x*.08,-.3+Math.log10(x)*.32,0));g.add(tube(p,.014,c));return g},
   euler:c=>{const geo=new T.IcosahedronGeometry(.4),g=add(G(),edges(geo,'#fff'));const p=geo.attributes.position,seen={},L=[];
    for(let i=0;i<p.count;i++){const k=[p.getX(i),p.getY(i),p.getZ(i)].map(v=>v.toFixed(3)).join();if(seen[k])continue;seen[k]=1;L.push([p.getX(i),p.getY(i),p.getZ(i)])}
    g.add(inst(new T.SphereGeometry(.04,14,10),mat(c),L));return g},
@@ -480,6 +519,98 @@ function boot(){
    const st=G();st.position.set(-.12,.45,-.05);st.rotation.y=th.yaw;st.scale.setScalar(1.3);g.add(st);const F=makeFigure(th.fig);F.root.position.y=th.fig.chair?.45:.13;st.add(F.root);th.props(F.root,F);
    this.F=F;this.th=th;this.ph=Math.random()*10;this.el.setObject3D('mesh',g)},
   tick(t){animFig(this.F,t,this.th.anim,this.ph)}});
+
+ function makeFig2(o){const root=G(),skin=new T.MeshPhysicalMaterial({color:o.skin||'#d4a07a',roughness:.5,clearcoat:.12,clearcoatRoughness:.5,sheen:.6,sheenColor:new T.Color('#ffb08a'),sheenRoughness:.6}),cloth=soft(o.cloth),torso=G();root.add(torso);
+  let prof,shY,neckY;
+  if(o.suit){prof=[[0,.54],[.17,.54],[.165,.68],[.18,.88],[.188,.98],[.165,1.05],[.11,1.1],[.05,1.13],[0,1.13]];shY=1.04;neckY=1.11}
+  else if(o.stand){prof=[[0,0],[.37,0],[.34,.08],[.28,.36],[.21,.64],[.17,.72],[.18,.88],[.188,.98],[.165,1.05],[.11,1.1],[.05,1.13],[0,1.13]];shY=1.04;neckY=1.11}
+  else if(o.chair){prof=[[0,-.02],[.13,-.02],[.14,.12],[.165,.3],[.16,.44],[.12,.52],[.05,.58],[0,.58]];shY=.48;neckY=.56}
+  else{prof=[[0,-.13],[.35,-.13],[.31,-.07],[.18,.05],[.15,.14],[.17,.32],[.165,.46],[.12,.54],[.05,.6],[0,.6]];shY=.5;neckY=.58}
+  const lg=new T.LatheGeometry(prof.map(([x,y])=>new T.Vector2(x,y)),72),pa=lg.attributes.position,y0=prof[0][1],y1=prof[prof.length-1][1];
+  for(let i=0;i<pa.count;i++){const x=pa.getX(i),z=pa.getZ(i),y=pa.getY(i),r=Math.hypot(x,z);if(r<.01)continue;const a=Math.atan2(z,x),f=Math.max(0,1-(y-y0)/(y1-y0)*1.25),d=1+(.04*f+.004)*Math.sin(a*11+Math.sin(a*3)*1.5);pa.setX(i,x*d);pa.setZ(i,z*d)}
+  lg.computeVertexNormals();const body=new T.Mesh(lg,cloth);body.scale.z=.8;torso.add(body);
+  if(o.sash){const sa=new T.Mesh(new T.TorusGeometry(o.stand?.17:.152,.024,10,56),mat(o.sash,{metalness:.7,roughness:.35}));sa.rotation.x=Math.PI/2;sa.scale.y=.8;sa.position.y=o.stand?.72:.15;torso.add(sa)}
+  if(o.stand&&!o.suit&&o.hem){const hm=new T.Mesh(new T.TorusGeometry(.355,.02,8,64),mat(o.hem,{metalness:.6,roughness:.4}));hm.rotation.x=Math.PI/2;hm.scale.y=.8;hm.position.y=.03;torso.add(hm)}
+  if(o.suit){const sh=new T.Mesh(new T.ConeGeometry(.07,.2,3),soft('#f4f1ea'));sh.rotation.x=Math.PI;sh.position.set(0,1.02,.13);sh.scale.z=.3;torso.add(sh);const tie=new T.Mesh(new T.BoxGeometry(.035,.2,.01),soft(o.tie||'#7a2420'));tie.position.set(0,.96,.145);tie.rotation.x=-.12;torso.add(tie);
+   const leg=soft(o.pants||o.cloth);for(const sx of[-1,1]){const lgm=capsule(.068,.6,leg);placeLimb(lgm,V(sx*.085,.6,0),V(sx*.09,.06,.01));root.add(lgm);root.add(at(new T.Mesh(new T.BoxGeometry(.1,.06,.24),mat('#1a1414',{roughness:.3})),sx*.09,.03,.05))}}
+  if(o.collar){const co=new T.Mesh(new T.TorusGeometry(.1,.03,10,36),soft(o.collar));co.rotation.x=Math.PI/2;co.scale.y=.85;co.position.y=neckY-.06;torso.add(co)}
+  const neck=G();neck.position.set(0,neckY,0);torso.add(neck);neck.add(at(capsule(.042,.1,skin),0,.02,0));const head=G();neck.add(head);
+  const hd=new T.Mesh(new T.SphereGeometry(.095,48,32),skin);hd.scale.set(.88,1.1,.98);hd.position.y=.12;head.add(hd);
+  const jaw=new T.Mesh(new T.SphereGeometry(.07,32,20),skin);jaw.scale.set(1,.8,1);jaw.position.set(0,.065,.022);head.add(jaw);
+  const nose=new T.Mesh(new T.ConeGeometry(.017,.05,16),skin);nose.rotation.x=Math.PI/2-.25;nose.position.set(0,.112,.098);head.add(nose);
+  const white=mat('#f4efe6',{roughness:.25,clearcoat:.8}),iris=mat(o.eye||'#3a2618',{roughness:.2,clearcoat:1}),brow=soft(o.brow||o.hair||'#3a2a20');
+  for(const sx of[-1,1]){const e=new T.Mesh(new T.SphereGeometry(.016,16,12),white);e.scale.z=.6;e.position.set(sx*.033,.133,.08);head.add(e);head.add(at(new T.Mesh(new T.SphereGeometry(.0085,12,10),iris),sx*.033,.133,.09));
+   const b=new T.Mesh(new T.BoxGeometry(.04,.008,.012),brow);b.position.set(sx*.034,.156,.087);b.rotation.z=-sx*.18;head.add(b);
+   const ear=new T.Mesh(new T.SphereGeometry(.022,14,10),skin);ear.scale.set(.5,1,.8);ear.position.set(sx*.084,.12,0);head.add(ear)}
+  head.add(at(new T.Mesh(new T.BoxGeometry(.034,.006,.008),soft('#8a4a3a')),0,.08,.09));
+  if(o.mustache){const m=new T.Mesh(new T.TorusGeometry(.03,.009,8,20,Math.PI),soft(o.beard));m.rotation.z=Math.PI;m.position.set(0,.095,.088);m.scale.set(1.3,.6,1);head.add(m)}
+  if(o.beard){const pr=[[0,.0],[.06,.02],[.075,.08],[.07,.11],[0,.11]].map(([x,y])=>new T.Vector2(x,y));const bd=new T.Mesh(new T.LatheGeometry(pr,32),soft(o.beard));bd.scale.set(1,1.4,.7);bd.position.set(0,-.06,.035);bd.rotation.x=-.2;head.add(bd)}
+  if(o.glasses){const gm=mat('#1a1414',{metalness:.6,roughness:.3});for(const sx of[-1,1])head.add(at(new T.Mesh(new T.TorusGeometry(.022,.003,6,24),gm),sx*.034,.133,.1));head.add(at(new T.Mesh(new T.BoxGeometry(.02,.003,.003),gm),0,.136,.1))}
+  if(o.hat=='turban'){for(let i=0;i<3;i++){const t=new T.Mesh(new T.TorusGeometry(.09-i*.016,.044,16,40),soft(o.turban));t.rotation.x=Math.PI/2;t.rotation.z=i*.6;t.position.y=.2+i*.045;head.add(t)}head.add(at(new T.Mesh(new T.SphereGeometry(.055,20,14),soft(o.turban2)),0,.28,0))}
+  if(o.hat=='kavuk'){const k=new T.Mesh(new T.CylinderGeometry(.07,.095,.24,32),soft(o.turban2));k.position.y=.32;head.add(k);for(let i=0;i<2;i++){const w=new T.Mesh(new T.TorusGeometry(.1-i*.012,.046,16,40),soft(o.turban));w.rotation.x=Math.PI/2;w.position.y=.21+i*.05;head.add(w)}}
+  if(o.hat=='hair'){const hr=new T.Mesh(new T.SphereGeometry(.103,32,20,0,Math.PI*2,0,Math.PI*.52),soft(o.hair));hr.position.y=.135;hr.rotation.x=-.32;hr.scale.set(.92,1,1);head.add(hr)}
+  const arm=soft(o.cloth),L={ua:.25,fa:.24},parts={},sr=o.stand&&!o.suit?.056:.048;
+  for(const sd of['l','r']){parts[sd+'u']=capsule(sr,L.ua,arm);parts[sd+'f']=capsule(sr*.85,L.fa,arm);const hnd=G(),pm=new T.Mesh(new T.SphereGeometry(.036,20,14),skin);pm.scale.set(.8,.65,1.25);hnd.add(pm);const th=capsule(.012,.05,skin);th.position.set(sd=='r'?-.025:.025,0,.02);th.rotation.z=sd=='r'?.8:-.8;hnd.add(th);parts[sd+'h']=hnd;root.add(parts[sd+'u'],parts[sd+'f'],hnd)}
+  if(o.chair){const leg=soft(o.pants);for(const sx of[-1,1]){const th=capsule(.065,.44,leg);placeLimb(th,V(sx*.08,.03,-.02),V(sx*.09,.03,.38));root.add(th);const shn=capsule(.052,.46,leg);placeLimb(shn,V(sx*.09,.03,.38),V(sx*.09,-.42,.4));root.add(shn);root.add(at(new T.Mesh(new T.BoxGeometry(.09,.06,.2),mat('#1a1d24')),sx*.09,-.42,.45))}}
+  const quill=G();quill.add(at(new T.Mesh(new T.CylinderGeometry(.003,.001,.2,6),mat('#3a2a1a')),0,.09,0));const fe=new T.Mesh(new T.PlaneGeometry(.035,.14),new T.MeshStandardMaterial({color:o.pen||'#f4efe4',side:T.DoubleSide,roughness:.8}));fe.position.y=.13;quill.add(fe);quill.rotation.set(-.5,0,-.45);root.add(quill);
+  return{root,torso,neck,head,parts,L,quill,shY}}
+ const POSES={
+  write:(w,ph,c)=>{const cyc=(w+ph)%10,th=smooth(cyc,6,6.8)*(1-smooth(cyc,9,9.8)),prog=(w*.35+ph)%1;const R=c.wr.clone().add(V(-.06+prog*.12,.007*Math.abs(Math.sin(w*12)),.012*Math.sin(w*6))).lerp(c.thinkR,th);
+   return{R,L:c.lh.clone().add(V(.01*Math.sin(w*.6),0,.01*Math.sin(w*.8))),lean:.15*(1-th)+.02,nx:.3*(1-th)-.15*th,ny:.45*th*Math.sin(w*.7+1)+.05*Math.sin(w*1.1),nz:.08*th}},
+  point:(w,ph)=>{const s=Math.sin(w*.35+ph),up=.5+.5*Math.sin(w*.25+ph);return{R:V(.22+.06*s,1.2+.32*up,.3+.08*up),L:V(-.2,.84,.24),lean:-.03,nx:-.1-.3*up,ny:-.2*s+.15,nz:0}},
+  armil:(w,ph)=>{const a=w*.8;return{R:V(.36+.05*Math.cos(a),.95+.05*Math.sin(a),.28),L:V(-.17,.8,.2),lean:.05,nx:.22,ny:.5+.15*Math.sin(w*.3),nz:0}},
+  board:(w,ph)=>{const cyc=(w+ph)%9,turn=smooth(cyc,5.5,6.2)*(1-smooth(cyc,8,8.7)),prog=(w*.3)%1;const R=V(.3+prog*.16,1.16+.01*Math.sin(w*9),-.26).lerp(V(.22,.86,.22),turn);return{R,L:V(-.17,.8,.18),lean:0,nx:.05,ny:1.15*(1-turn)+.1*turn,nz:0}}};
+ function lectern(r,p,c){const m=mat('#5a3a24',{roughness:.5});r.add(rod(V(p.x,0,p.z),V(p.x,.62,p.z),.025,m));P3(r,new T.Mesh(new T.CylinderGeometry(.12,.14,.03,24),m),p.x,.015,p.z);const top=P3(r,new T.Mesh(new T.BoxGeometry(.34,.02,.26),m),p.x,.65,p.z);top.rotation.x=.45;
+  const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;const pg=new T.Mesh(new T.PlaneGeometry(.3,.22),new T.MeshBasicMaterial({map:tx,toneMapped:false}));pg.position.set(p.x,.665,p.z-.004);pg.rotation.x=-Math.PI/2+.45;r.add(pg)}
+ function smallTable(r,p,top){const m=mat('#5a3a24',{roughness:.5,clearcoat:.3});P3(r,new T.Mesh(new T.BoxGeometry(.46,.025,.34),m),p.x,top,p.z);for(const dx of[-.2,.2])for(const dz of[-.14,.14])P3(r,new T.Mesh(new T.BoxGeometry(.025,top,.025),m),p.x+dx,top/2,p.z+dz)}
+ function texMesh(geo,c,o){const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return new T.Mesh(geo,new T.MeshStandardMaterial(Object.assign({map:t,roughness:.5},o||{})))}
+ const RCFG=[
+  {back:backTimurid,side:()=>sideWall('#d8bb8c','#b8925e','#1d4e89',['#1d4e89','#2bb3a8']),floor:()=>stoneFloor('#d9cbb0','#c8b795'),rug:()=>rugCanvas('#1d4e89','#7a2420','#e8d6a8'),pose:'point',yaw:-.45,fx:-.4,
+   fig:{stand:true,cloth:'#1f4f6b',sash:GOLD,hem:GOLD,hat:'turban',turban:'#f2ede2',turban2:'#2bb3a8',beard:'#4a3a30',mustache:true,collar:'#c9a24a'},
+   props:(r,F)=>{lectern(r,V(-.5,0,.3),starMap());P3(r,new T.Mesh(new T.CylinderGeometry(.14,.18,.04,24),mat(GOLD)),.55,.02,.05);r.add(rod(V(.55,0,.05),V(.55,.55,.05),.025,mat(GOLD)));const gl=P3(r,texMesh(new T.SphereGeometry(.18,40,28),globeTex(),{roughness:.35}),.55,.74,.05);gl.rotation.z=.4;F.spin.push([gl,'y',.004]);const mr=P3(r,new T.Mesh(new T.TorusGeometry(.2,.008,8,64),mat(GOLD)),.55,.74,.05);mr.rotation.y=Math.PI/2},
+   room:(g)=>{const arc=new T.Mesh(new T.TorusGeometry(2.4,.14,12,80,Math.PI/2),mat('#ece6da',{roughness:.35,clearcoat:.5}));arc.rotation.z=Math.PI/2;arc.position.set(2.0,.15,6.0);g.add(arc);
+    for(let i=0;i<=18;i++){const a=Math.PI/2+i/18*Math.PI/2;g.add(at(new T.Mesh(new T.BoxGeometry(.03,.3,.04),mat(GOLD)),2.0+2.4*Math.cos(a),.15+2.4*Math.sin(a),5.84))}}},
+  {back:backObservatory,side:()=>sideWall('#efe2c8','#d4bf98','#6b4a2c',['#1d4e89','#c8372d']),floor:()=>stoneFloor('#e3d8c4','#cfc1a6'),rug:()=>rugCanvas('#7a2420','#1d4e89','#e8d6a8'),pose:'armil',yaw:.5,fx:-.6,
+   fig:{stand:true,cloth:'#6b3a1f',sash:'#1d4e89',hem:GOLD,hat:'turban',turban:'#f4efe4',turban2:'#f4efe4',beard:'#b8b0a4',mustache:true,collar:'#2b3342'},
+   props:(r,F)=>{P3(r,new T.Mesh(new T.CylinderGeometry(.16,.2,.05,24),mat(GOLD)),.5,.025,.34);r.add(rod(V(.5,0,.34),V(.5,.62,.34),.03,mat(GOLD)));const ar=G();ar.position.set(.5,.95,.34);r.add(ar);
+    [[0,0,.3],[Math.PI/2,0,.28],[Math.PI/2,Math.PI/2,.26],[.41,0,.24]].forEach(([a,b,rr])=>{const m=new T.Mesh(new T.TorusGeometry(rr,.01,10,96),mat(GOLD));m.rotation.set(a,b,0);ar.add(m)});ar.add(new T.Mesh(new T.SphereGeometry(.05,24,16),mat('#1d4e89')));ar.rotation.z=.4;F.spin.push([ar,'y',.003]);
+    smallTable(r,V(-.55,0,.2),.55);P3(r,new T.Mesh(new T.BoxGeometry(.15,.22,.11),mat(GOLD)),-.6,.675,.2);P3(r,new T.Mesh(new T.SphereGeometry(.075,24,12,0,Math.PI*2,0,Math.PI/2),mat(GOLD)),-.6,.785,.2);
+    const dt=new T.CanvasTexture(dialTex());dt.colorSpace=T.SRGBColorSpace;const dl=new T.Mesh(new T.CircleGeometry(.055,32),new T.MeshBasicMaterial({map:dt,toneMapped:false}));dl.position.set(-.6,.69,.256);r.add(dl);const as=P3(r,new T.Mesh(new T.CylinderGeometry(.09,.09,.012,40),mat(GOLD)),-.44,.57,.25);as.rotation.z=.1}},
+  {back:backOttoman,side:()=>sideWall('#e9dcc2','#c9b390','#5a3a24',['#1d4e89','#c8372d']),floor:()=>stoneFloor('#cdbb98','#bca984'),rug:()=>rugCanvas('#8f1f1f','#1d4e89','#e8d6a8'),pose:'write',yaw:-.55,fx:.2,
+   anim:{wr:V(.04,.215,.36),lh:V(-.14,.21,.32),thinkR:V(.05,.6,.17)},
+   fig:{cloth:'#5c1515',sash:GOLD,hat:'kavuk',turban:'#f2ede2',turban2:'#f2ede2',beard:'#e9e4da',mustache:true,brow:'#d8d2c6',collar:'#2b3342'},
+   props:(r,F)=>{lowDesk(r,.2,'#5a3a24');paper(r,logTable(),.2);candle(r,F,V(-.21,.2,.46));P3(r,new T.Mesh(new T.CylinderGeometry(.025,.028,.045,16),mat('#1a1d24')),.22,.24,.3);cushion(r,'#1d4e89');bookStack(r,V(-.6,-.13,-.1));rahle(r,V(.6,-.13,-.05));
+    const pg=G();pg.position.set(.16,.22,.48);pg.add(rod(V(0,0,0),V(-.04,0,.12),.004,mat(GOLD)),rod(V(.03,0,0),V(-.04,0,.12),.004,mat(GOLD)));pg.rotation.y=.4;r.add(pg);
+    const sc=P3(r,new T.Mesh(new T.CylinderGeometry(.03,.03,.3,16),soft('#efe2c4')),.4,-.1,.4);sc.rotation.z=Math.PI/2}},
+  {back:backBaghdad,side:()=>sideWall('#d8b98c','#a8835a','#4a3220',['#1f5a58','#c9a24a']),floor:()=>stoneFloor('#c9ae86','#b89c72'),rug:()=>rugCanvas('#6b3d1f','#1f5a58','#e8d6a8'),pose:'write',yaw:.55,fx:-.2,
+   anim:{wr:V(.04,.215,.36),lh:V(-.14,.21,.32),thinkR:V(.05,.6,.17)},
+   fig:{cloth:'#143f3e',sash:GOLD,hat:'turban',turban:'#efe6d2',turban2:'#c8372d',beard:'#2e2219',mustache:true,collar:'#c9a24a'},
+   props:(r,F)=>{lowDesk(r,.2,'#4a3220');paper(r,squareCanvas(),.2);oillamp(r,F,V(-.24,.2,.44));cushion(r,'#7a2420');const bl=B.balance('#1f5a58');bl.scale.setScalar(.45);bl.position.set(.6,.06,.05);r.add(bl);bookStack(r,V(-.6,-.13,-.05));
+    P3(r,new T.Mesh(new T.CylinderGeometry(.1,.1,.012,40),mat(GOLD)),.3,-.12,.55);for(let i=0;i<3;i++){const sc=P3(r,new T.Mesh(new T.CylinderGeometry(.028,.028,.28,16),soft('#efe2c4')),-.35+i*.07,-.1,.6);sc.rotation.z=Math.PI/2;sc.rotation.y=i*.3}}},
+  {back:backOffice,side:()=>sideWall('#efe6d2','#e0d3b8','#6b4a2c'),floor:()=>woodCanvas(),rug:()=>rugCanvas('#7a2420','#3a2a20','#c9a24a'),pose:'board',yaw:-.35,fx:-.7,
+   fig:{stand:true,suit:true,cloth:'#3d424c',pants:'#343841',tie:'#7a2420',hat:'hair',hair:'#b9b5ae',brow:'#9a958c',glasses:true},
+   props:(r,F)=>{P3(r,new T.Mesh(new T.BoxGeometry(1.3,.9,.04),mat('#5a3a24',{roughness:.5})),.75,1.12,-.36);const bt=new T.CanvasTexture(arfBoard());bt.colorSpace=T.SRGBColorSpace;bt.anisotropy=8;const bd=new T.Mesh(new T.PlaneGeometry(1.22,.82),new T.MeshBasicMaterial({map:bt,toneMapped:false}));bd.position.set(.75,1.12,-.337);r.add(bd);
+    for(const dx of[.2,1.3])r.add(rod(V(dx,0,-.38),V(dx,.7,-.38),.02,mat('#5a3a24')));P3(r,new T.Mesh(new T.BoxGeometry(1.2,.03,.08),mat('#5a3a24')),.75,.66,-.32);P3(r,new T.Mesh(new T.BoxGeometry(.08,.02,.02),soft('#ffffff')),.5,.685,-.3);
+    smallTable(r,V(-.62,0,.15),.55);bookStack(r,V(-.62,.55,.15))}},
+  {back:backClass,side:()=>sideWall('#e6ebef','#cfd8df','#9fb0bd'),floor:()=>woodCanvas(),rug:null,pose:'write',yaw:.5,fx:0,
+   anim:{wr:V(.04,.315,.38),lh:V(-.15,.31,.34),thinkR:V(.05,.58,.17)},
+   fig:{cloth:'#244a80',hat:'hair',hair:'#2b211b',chair:true,pants:'#2b3342',pen:'#e0564b'},
+   props:(r,F)=>{table(r,.3);paper(r,sierpCanvas(),.3);chair(r);desklamp(r,F,V(-.26,.3,.52));const mg=B.menger('#f4b740');mg.scale.setScalar(.2);mg.position.set(.24,.3+.08,.5);r.add(mg);
+    P3(r,new T.Mesh(new T.BoxGeometry(.5,.8,.3),mat('#c9a77a')),.8,-.05,-.1);const pl=B.platonic('#e0564b');pl.scale.setScalar(.6);pl.position.set(.8,.42,-.1);r.add(pl);F.spin.push([pl,'y',.003])}}];
+ AFRAME.registerComponent('lroom',{schema:{i:{type:'int'}},init(){const R=RCFG[this.data.i],g=G(),RW=WING.RW,RD=WING.RD,RH=WING.RH,bm=c=>{const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return new T.MeshBasicMaterial({map:t,toneMapped:false})};
+   const bk=new T.Mesh(new T.PlaneGeometry(RW,RH),bm(R.back()));bk.position.set(0,RH/2,RD);bk.rotation.y=Math.PI;g.add(bk);
+   const sw=bm(R.side());for(const sx of[-1,1]){const p=new T.Mesh(new T.PlaneGeometry(RD,RH),sw);p.position.set(sx*(RW/2-.02),RH/2,RD/2);p.rotation.y=-sx*Math.PI/2;g.add(p)}
+   const ce=new T.Mesh(new T.PlaneGeometry(RW,RD),new T.MeshBasicMaterial({color:'#2a211b',toneMapped:false}));ce.rotation.x=Math.PI/2;ce.position.set(0,RH,RD/2);g.add(ce);
+   for(const z of[1.6,4.8]){const lp=new T.Mesh(new T.CylinderGeometry(.32,.32,.05,32),new T.MeshBasicMaterial({color:'#ffe0a8',toneMapped:false}));lp.position.set(0,RH-.03,z);g.add(lp)}
+   if(R.rug){const rg=new T.Mesh(new T.PlaneGeometry(3.6,2.6),bm(R.rug()));rg.rotation.x=-Math.PI/2;rg.position.set(0,.012,4.9);g.add(rg)}
+   const pool=new T.Mesh(new T.PlaneGeometry(5.5,5.5),new T.MeshBasicMaterial({map:new T.CanvasTexture(CANV.glow),transparent:true,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false,opacity:.28}));pool.rotation.x=-Math.PI/2;pool.position.set(0,.02,4.8);g.add(pool);
+   const brass=mat(GOLD),xs=[-2.7,-.9,.9,2.7];xs.forEach(x=>{g.add(at(new T.Mesh(new T.CylinderGeometry(.028,.028,.9,12),brass),x,.45,3.25),at(new T.Mesh(new T.CylinderGeometry(.14,.16,.04,24),brass),x,.02,3.25),at(new T.Mesh(new T.SphereGeometry(.05,14,10),brass),x,.92,3.25))});
+   for(let k=0;k<3;k++){const a=xs[k],b=xs[k+1],pts=[];for(let j=0;j<=16;j++){const u=j/16;pts.push(V(a+(b-a)*u,.86-.16*Math.sin(Math.PI*u),3.25))}g.add(tube(pts,.017,'#5a0d0d'))}
+   const F=makeFig2(R.fig);F.spin=[];F.root.scale.setScalar(1.35);const fg=G();fg.position.set(R.fx||0,0,4.9);fg.rotation.y=Math.PI+(R.yaw||0);F.root.position.y=R.fig.stand?0:R.fig.chair?.45*1.35:.13*1.35;fg.add(F.root);g.add(fg);
+   R.props(F.root,F);if(R.room)R.room(g,F);this.F=F;this.R=R;this.ph=Math.random()*10;this.el.setObject3D('mesh',g)},
+  tick(t){const F=this.F,R=this.R,w=t/1000,p=POSES[R.pose](w,this.ph,R.anim||{});F.torso.rotation.x=p.lean;F.torso.scale.y=1+.01*Math.sin(w*1.4);F.neck.rotation.set(p.nx,p.ny,p.nz);
+   for(const[sd,k,Tg]of[['r',1,p.R],['l',-1,p.L]]){const Sh=V(k*.18,F.shY,0).applyEuler(F.torso.rotation),E=ik(Sh,Tg,F.L.ua,F.L.fa,V(k*.7,-1,-.3));placeLimb(F.parts[sd+'u'],Sh,E);placeLimb(F.parts[sd+'f'],E,Tg);F.parts[sd+'h'].position.copy(Tg)}
+   F.quill.visible=R.pose=='write';F.quill.position.copy(p.R);if(F.flame){const f=1+.14*Math.sin(t*.031)+.08*Math.sin(t*.017+1);F.flame.scale.set(1,f,1);F.fl.intensity=F.flBase*f}F.spin.forEach(([o,ax,sp])=>o.rotation[ax]+=sp)}});
  const CANV={};
  AFRAME.registerComponent('mathobj',{schema:{s:{},c:{},spd:{default:.00035}},init(){const o=(B[this.data.s]||B.icosa)(this.data.c);this.el.setObject3D('mesh',o)},tick(t,dt){this.el.object3D.rotation.y+=dt*this.data.spd}});
  AFRAME.registerComponent('ctex',{schema:{key:{},rx:{default:1},ry:{default:1},glow:{default:false},tr:{default:false}},init(){this.el.addEventListener('loaded',()=>this.apply());this.apply()},
@@ -498,7 +629,7 @@ function boot(){
  const RECTS=[[-LOB+.45,LOB-.45,-LOB+.45,LOB-.45]],PEDS=[];
  HALLS.forEach(h=>{const a0=-.8,a1=h.L-.45,b=HW-.45;const P=(a,bb)=>[h.o[0]+h.d[0]*a+h.l[0]*bb,h.o[1]+h.d[1]*a+h.l[1]*bb];const p1=P(a0,-b),p2=P(a1,b);
   RECTS.push([Math.min(p1[0],p2[0]),Math.max(p1[0],p2[0]),Math.min(p1[1],p2[1]),Math.max(p1[1],p2[1])])});
- PEDS.push([0,0,2.1]);
+ PEDS.push([0,0,2.1]);const ze=WING.z0+WING.L;RECTS.push([-WING.CW+.45,WING.CW-.45,8.3,ze-.45]);ROOM_INFO.forEach((_,i)=>{const sd=roomSide(i),zc=roomZ(i),a=WING.CW+.35,b=WING.CW+3.05;RECTS.push(sd>0?[a,b,zc-3.05,zc+3.05]:[-b,-a,zc-3.05,zc+3.05],sd>0?[WING.CW-.6,WING.CW+.7,zc-.95,zc+.95]:[-WING.CW-.7,-WING.CW+.6,zc-.95,zc+.95])});
  const ok=(x,z)=>RECTS.some(r=>x>r[0]&&x<r[1]&&z>r[2]&&z<r[3])&&!PEDS.some(p=>(x-p[0])**2+(z-p[1])**2<p[2]*p[2]);
  AFRAME.registerComponent('mover',{init(){this.dir=new T.Vector3();this.ly=0;this.lx=0;this.target=null;this.turnLock=0;
    this.el.sceneEl.addEventListener('thumbstickmoved',e=>{const left=e.target.id=='lh';if(left){this.ly=-e.detail.y;this.lx=e.detail.x}else{
@@ -528,8 +659,8 @@ function boot(){
  html+=plane(0,0,0,LOB*2,LOB*2,-90,0,`class="floor" ctex="key:fl_lobby;rx:4;ry:4"`);
  html+=plane(0,.01,0,8.6,8.6,-90,0,`ctex="key:inlay;glow:true"`);
  html+=plane(0,LH,0,LOB*2,LOB*2,90,0,`material="shader:flat;color:#15181f"`);
- for(let i=-2;i<=2;i++)html+=box(i*3,LH-.02,0,.12,.04,LOB*2-1,0,`material="shader:flat;color:#fff8ea"`);
- html+=box(0,LH/2,LOB+.1,LOB*2+.4,LH,.2,0,`ctex="key:w_lobby"`);
+ for(let i=-2;i<=2;i++)html+=box(i*3,LH-.02,0,.12,.04,LOB*2-1,0,`material="shader:flat;color:#ffdca8"`);
+ for(const sx of[-1,1])html+=box(sx*6.1,LH/2,LOB+.1,5.8,LH,.2,0,`ctex="key:w_lobby"`);html+=box(0,(4.6+LH)/2,LOB+.1,6.4,LH-4.6,.2,0,`ctex="key:w_lobby"`)+box(0,4.7,LOB,6.6,.2,.5,0,'color="#c9a24a"');for(const sx of[-1,1])html+=box(sx*3.2,2.3,LOB,.2,4.6,.5,0,'color="#c9a24a"');
  HALLS.forEach((h,hi)=>{const cx=h.o[0],cz=h.o[1],ry=h.d[0]?90:0;const seg=(LOB-HW)/2;
   for(const s of[-1,1]){const px=cx+h.l[0]*s*(HW+seg),pz=cz+h.l[1]*s*(HW+seg);html+=box(px,LH/2,pz,seg*2,LH,.3,ry,`ctex="key:w_lobby"`)}
   html+=box(cx,(LH+H)/2,cz,HW*2,LH-H,.3,ry,`ctex="key:w_lobby"`);
@@ -539,7 +670,7 @@ function boot(){
   const sy=Math.atan2(-h.d[0],-h.d[1]);html+=plane(cx-h.d[0]*.17,H+.85,cz-h.d[1]*.17,6.4,1.2,0,deg(sy),`ctex="key:sign${hi};tr:true"`);
  });
  CANV.title=signCanvas('Sanal Matematik Müzesi','Türk matematikçiler · Dünyadan matematikçiler · Öğrenci eserleri',null,'#141a26',1800,360);
- html+=plane(0,4.3,LOB-.01,8,1.6,0,180,`ctex="key:title;tr:true"`);
+ html+=plane(0,5.85,LOB-.12,6.6,1.32,0,180,`ctex="key:title;tr:true"`);
  {const ax=-6.6,az=7.2;html+=plane(ax,3.9,LOB-.02,6.5,6.5,0,180,`ctex="key:glow;glow:true"`)+box(ax,3.25,LOB-.03,4.56,3.36,.06,0,'color="#1a1d24"');
   html+=plane(ax,3.25,LOB-.07,4.4,3.2,0,180,`class="hit" data-k="atayurt|0" ctex="key:ata"`);
   html+=box(ax,.03,az,.64,.06,.64,0,'color="#1a1d24"')+box(ax,.53,az,.72,.94,.72,0,'color="#f2f1ec"')+box(ax,1.005,az,.74,.02,.74,0,'color="#1d4e89"')+plane(ax,1.018,az,.62,.62,-90,0,'ctex="key:shadow;tr:true"');
@@ -555,7 +686,7 @@ function boot(){
  html+=`<a-entity position="2.3 0 4.4" rotation="0 -45 0">${box(0,.6,0,.08,1.2,.08,0,'color="#141a26"')}${plane(0,1.55,.05,1.15,1.25,-12,0,'ctex="key:howto"')}</a-entity>`;
  html+=`<a-cylinder position="0 .3 0" radius="1.7" height=".6" color="#f4f1ea"></a-cylinder><a-torus position="0 .6 0" rotation="90 0 0" radius="1.7" radius-tubular=".025" color="${GOLD}"></a-torus>`;
  html+=`<a-entity position="0 2.6 0" scale="3.2 3.2 3.2" mathobj="s:icosa;c:#1d4e89;spd:.00015"></a-entity><a-entity position="0 2.6 0" scale="2 2 2" mathobj="s:knot;c:#f4b740;spd:-.0004"></a-entity>`;
- html+=`<a-entity light="type:point;intensity:30;distance:16;color:#ffe8c4" position="0 5.8 0"></a-entity>`;
+ html+=`<a-entity light="type:point;intensity:30;distance:16;color:#ffd49a" position="0 5.8 0"></a-entity>`;
 
  // halls
  HALLS.forEach((h,hi)=>{
@@ -564,11 +695,11 @@ function boot(){
   html+=plane(mid[0],0,mid[1],h.d[0]?L:HW*2,h.d[0]?HW*2:L,-90,0,`class="floor" ctex="key:${fk};rx:${Math.round((h.d[0]?L:HW*2)/4)};ry:${Math.round((h.d[0]?HW*2:L)/4)}"`);
   html+=plane(mid[0],H,mid[1],h.d[0]?L:HW*2,h.d[0]?HW*2:L,90,0,`material="shader:flat;color:#15181f"`);
   for(const s of[-1,1]){const w=P(L/2,s*(HW+.1)),bb=P(L/2,s*(HW-.015));html+=box(w[0],H/2,w[1],L,H,.2,ry,`ctex="key:${wk}"`)+box(bb[0],.07,bb[1],L,.14,.03,ry,`material="color:${h.light?'#cdc6b8':'#0e1117'};roughness:1;metalness:0"`);
-   const st=P(L/2,s*2.2);html+=box(st[0],H-.02,st[1],L-1,.04,.14,ry,`material="shader:flat;color:#fff8ea"`)}
+   const st=P(L/2,s*2.2);html+=box(st[0],H-.02,st[1],L-1,.04,.14,ry,`material="shader:flat;color:#ffdca8"`)}
   const e=P(L+.1,0);html+=box(e[0],H/2,e[1],HW*2+.4,H,.2,ryL,`ctex="key:${wk}"`);
   const en=P(L-.02,0),fy=deg(Math.atan2(-h.d[0],-h.d[1]));CANV['end'+hi]=signCanvas(h.name,h.sub,null,h.light?'#141a26':'#ffffff',1600,300);
   html+=plane(en[0],3.3,en[1],10,1.875,0,fy,`ctex="key:end${hi};tr:true"`);
-  html+=`<a-entity light="type:point;intensity:${h.light?20:28};distance:${L};color:#fff4e0" position="${mid[0]} ${H-.4} ${mid[1]}"></a-entity>`;
+  html+=`<a-entity light="type:point;intensity:${h.light?20:28};distance:${L};color:#ffd49a" position="${mid[0]} ${H-.4} ${mid[1]}"></a-entity>`;
   EX[h.id].forEach((ex,i)=>{const s=i%2?1:-1,a=4+Math.floor(i/2)*SP,pw=P(a-.85,s*(HW-.03)),pp=P(a+.85,s*(HW-1.25)),key=h.id+i;
    const face=deg(Math.atan2(-h.l[0]*s,-h.l[1]*s));
    if(ex.dio){const pc=P(a,s*(HW-1.4)),pl=P(a+1.55,s*(HW-2.45)),wg=P(a,s*(HW-.03)),gk=h.light?'glowS':'glow';PEDS.push([pc[0],pc[1],1.35],[pl[0],pl[1],.3]);CANV['card'+key]=cardCanvas(ex,h);
@@ -586,10 +717,28 @@ function boot(){
    html+=`<a-entity class="hit" data-k="${h.id}|${i}" position="${pp[0]} 1.5 ${pp[1]}" mathobj="s:${ex.s};c:${h.light?'#e0a21f':h.accent}"></a-entity>`;
   });
  });
- html+=`<a-entity light="type:ambient;intensity:.5;color:#ffffff"></a-entity><a-entity light="type:hemisphere;color:#fff6e8;groundColor:#3a3f4a;intensity:.85"></a-entity><a-entity light="type:directional;intensity:.8" position="3 8 4"></a-entity><a-sky color="#0b111c"></a-sky>`;
+ 
+ // ---------- canlı heykeller kanadı ----------
+ {const z0=WING.z0,ze=z0+WING.L,CW=WING.CW,WH=WING.RH,zm=(z0+ze)/2;CANV.cfl=woodCanvas();CANV.cw=gradCanvas('#3a2c24','#2a201a');
+  html+=plane(0,0,zm,CW*2,WING.L,-90,0,`class="floor" ctex="key:cfl;rx:2;ry:6"`)+plane(0,WH,zm,CW*2,WING.L,90,0,`material="shader:flat;color:#211a15"`);
+  for(const x of[-1.2,1.2])html+=box(x,WH-.02,zm,.12,.04,WING.L-1,0,`material="shader:flat;color:#ffd9a0"`);
+  for(const sd of[-1,1]){let z=z0;const doors=[0,1,2].map(k=>z0+.5+WING.RW/2+k*WING.RW);
+   for(const zc of doors){const a=z,b=zc-1.1;html+=box(sd*(CW+.1),WH/2,(a+b)/2,.2,WH,b-a,0,`ctex="key:cw"`);html+=box(sd*(CW+.1),(2.6+WH)/2,zc,.2,WH-2.6,2.2,0,`ctex="key:cw"`);z=zc+1.1;
+    for(const dz of[-1.12,1.12])html+=box(sd*CW,1.3,zc+dz,.14,2.6,.1,0,'material="color:#c9a24a;metalness:1;roughness:.3"');html+=box(sd*CW,2.64,zc,.14,.1,2.34,0,'material="color:#c9a24a;metalness:1;roughness:.3"')}
+   html+=box(sd*(CW+.1),WH/2,(z+ze)/2,.2,WH,ze-z,0,`ctex="key:cw"`)}
+  html+=box(0,WH/2,ze+.1,CW*2+.4,WH,.2,0,`ctex="key:cw"`);CANV.wingend=signCanvas('Canlı Heykeller','Altı odada, çalışırken',null,'#f4e6cc',1600,300);html+=plane(0,3,ze-.01,5.6,1.05,0,180,`ctex="key:wingend;tr:true"`);
+  html+=`<a-entity light="type:point;intensity:26;distance:24;decay:2;color:#ffd49a" position="0 ${WH-.4} ${zm}"></a-entity>`;
+  const wh={accent:'#c9a24a',name:'Canlı Heykeller'};
+  ROOM_INFO.forEach((ri,i)=>{const sd=roomSide(i),zc=roomZ(i),ry=sd>0?-90:90;CANV['rs'+i]=signCanvas(ri.t,ri.f,'#2a201a','#f4e6cc',1200,300);CANV['rp'+i]=plaqueCanvas(ri,wh,i+1);CANV['rf'+i]=RCFG[i].floor();
+   html+=plane(sd*(CW-.01),3.2,zc,2.4,.6,0,ry,`ctex="key:rs${i}"`);
+   const pz=zc+2.3;html+=plane(sd*(CW-.005),2.1,pz,2.4,2.4,0,ry,`ctex="key:glow;glow:true"`)+box(sd*(CW-.03),1.7,pz,.05,1.875,1.47,0,`material="color:#141821;roughness:.9;metalness:0"`)+plane(sd*(CW-.06),1.7,pz,1.35,1.755,0,ry,`class="hit" data-k="room|${i}" ctex="key:rp${i}"`);
+   html+=plane(0,.02,zc,3,3,-90,0,`ctex="key:glow;glow:true"`);
+   html+=plane(sd*(CW+WING.RD/2),0.005,zc,WING.RD,WING.RW,-90,0,`class="floor" ctex="key:rf${i};rx:3;ry:3"`);
+   html+=`<a-entity position="${sd*CW} 0 ${zc}" rotation="0 ${sd*90} 0" lroom="i:${i}"></a-entity>`})}
+html+=`<a-entity light="type:ambient;intensity:.5;color:#ffe2c0"></a-entity><a-entity light="type:hemisphere;color:#ffe0b8;groundColor:#4a3828;intensity:.9"></a-entity><a-entity light="type:directional;intensity:.8;color:#ffd9a6" position="3 8 4"></a-entity><a-sky color="#0b111c"></a-sky>`;
  html+=`<a-entity id="rig" mover position="0 0 6.5"><a-entity id="cam" camera position="0 1.6 0" look-controls="pointerLockEnabled:false;magicWindowTrackingEnabled:false"></a-entity>
   <a-entity id="lh" laser-controls="hand:left" raycaster="objects:.hit,.floor;far:30;lineColor:#f4b740"></a-entity><a-entity id="rh" laser-controls="hand:right" raycaster="objects:.hit,.floor;far:30;lineColor:#f4b740"></a-entity></a-entity>`;
- document.getElementById('stage').innerHTML=`<a-scene renderer="antialias:true;colorManagement:true;foveationLevel:1;toneMapping:ACESFilmic;exposure:.75" cursor="rayOrigin:mouse;fuse:false" raycaster="objects:.hit,.floor;far:40" xr-mode-ui="enabled:true" loading-screen="enabled:false" device-orientation-permission-ui="enabled:false">${html}</a-scene>`;
+ document.getElementById('stage').innerHTML=`<a-scene renderer="antialias:true;colorManagement:true;foveationLevel:1;toneMapping:ACESFilmic;exposure:.85" cursor="rayOrigin:mouse;fuse:false" raycaster="objects:.hit,.floor;far:40" xr-mode-ui="enabled:true" loading-screen="enabled:false" device-orientation-permission-ui="enabled:false">${html}</a-scene>`;
 
  const scene=document.querySelector('a-scene');let dragged=false,down=null;
  scene.addEventListener('loaded',()=>{document.getElementById('load').remove();const cv=scene.canvas;
@@ -602,7 +751,7 @@ function boot(){
    if(el.classList&&el.classList.contains('floor')&&e.detail&&e.detail.intersection){const pt=e.detail.intersection.point;document.getElementById('rig').components.mover.target={x:pt.x,z:pt.z}}})});
 
  window.goHall=i=>{const rig=document.getElementById('rig').object3D,camEl=document.getElementById('cam');let pos,dir;
-  if(i==-2){pos=[-6.6,4.4];dir=[0,1]}else if(i<0){pos=[0,6.5];dir=[0,-1]}else{const h=HALLS[i];pos=[h.o[0]+h.d[0]*1.6,h.o[1]+h.d[1]*1.6];dir=h.d}
+  if(i==-3){pos=[0,10.3];dir=[0,1]}else if(i==-2){pos=[-6.6,4.4];dir=[0,1]}else if(i<0){pos=[0,6.5];dir=[0,-1]}else{const h=HALLS[i];pos=[h.o[0]+h.d[0]*1.6,h.o[1]+h.d[1]*1.6];dir=h.d}
   rig.position.set(pos[0],0,pos[1]);const yaw=Math.atan2(-dir[0],-dir[1]);
   if(scene.is('vr-mode')){const e=new T.Euler().setFromQuaternion(camEl.object3D.quaternion,'YXZ');rig.rotation.y=yaw-e.y}else{rig.rotation.y=0;const L=camEl.components['look-controls'];if(L){L.yawObject.rotation.y=yaw;L.pitchObject.rotation.x=0}}
   document.getElementById('rig').components.mover.target=null;curHall=i;markChip()};
@@ -610,19 +759,19 @@ function boot(){
  // minimap
  const xs=RECTS.flatMap(r=>[r[0],r[1]]),zs=RECTS.flatMap(r=>[r[2],r[3]]),mnx=Math.min(...xs)-1,mxx=Math.max(...xs)+1,mnz=Math.min(...zs)-1,mxz=Math.max(...zs)+1;
  const rr=(r,c,hi)=>`<rect data-h="${hi}" x="${r[0]}" y="${r[2]}" width="${r[1]-r[0]}" height="${r[3]-r[2]}" rx="1" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width=".4"/>`;
- document.getElementById('map').innerHTML=`<svg viewBox="${mnx} ${mnz} ${mxx-mnx} ${mxz-mnz}">${rr(RECTS[0],'#ffffff',-1)}${HALLS.map((h,i)=>rr(RECTS[i+1],h.accent,i)).join('')}<g id="me"><circle r="1.4" fill="#fff"/><path d="M0 -3.4 L1.3 -1 L-1.3 -1Z" fill="#fff"/></g></svg>`;
+ document.getElementById('map').innerHTML=`<svg viewBox="${mnx} ${mnz} ${mxx-mnx} ${mxz-mnz}">${rr(RECTS[0],'#ffffff',-1)}${HALLS.map((h,i)=>rr(RECTS[i+1],h.accent,i)).join('')}${RECTS.slice(4).map(r=>rr(r,'#c9a24a',-3)).join('')}<g id="me"><circle r="1.4" fill="#fff"/><path d="M0 -3.4 L1.3 -1 L-1.3 -1Z" fill="#fff"/></g></svg>`;
  document.getElementById('map').addEventListener('click',e=>{const r=e.target.closest('rect');if(r)goHall(+r.dataset.h)});
  const me=document.getElementById('me'),wd=new T.Vector3();
  setInterval(()=>{const rig=document.getElementById('rig');if(!rig||!rig.object3D)return;const p=rig.object3D.position;document.getElementById('cam').object3D.getWorldDirection(wd);
   const a=Math.atan2(-wd.x,wd.z)*180/Math.PI;me.setAttribute('transform',`translate(${p.x} ${p.z}) rotate(${a+180})`);
-  let h=-1;HALLS.forEach((hh,i)=>{const r=RECTS[i+1];if(p.x>r[0]-.5&&p.x<r[1]+.5&&p.z>r[2]-.5&&p.z<r[3]+.5)h=i});if(h!==curHall){curHall=h;markChip()}},200);
+  let h=-1;HALLS.forEach((hh,i)=>{const r=RECTS[i+1];if(p.x>r[0]-.5&&p.x<r[1]+.5&&p.z>r[2]-.5&&p.z<r[3]+.5)h=i});if(p.z>8.7)h=-3;if(h!==curHall){curHall=h;markChip()}},200);
 }
 
 let curHall=-1;
 const SUP={0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹',n:'ⁿ',i:'ⁱ','π':'π','+':'⁺','−':'⁻'},SUB={0:'₀',1:'₁',2:'₂',n:'ₙ','+':'₊','−':'₋'};
 function uni(s){return s.replace(/([_^])\{([^}]*)\}/g,(m,k,a)=>[...a].map(ch=>(k=='^'?SUP:SUB)[ch]||ch).join(''))}
 function markChip(){document.querySelectorAll('#chips .chip[data-h]').forEach(b=>b.classList.toggle('on',+b.dataset.h===curHall))}
-function nextHall(){const n=curHall+1>2?-1:curHall+1;window.goHall&&goHall(n)}
+function nextHall(){const o=[-1,0,1,2,-3],n=o[(o.indexOf(curHall)+1)%o.length];window.goHall&&goHall(n)}
 const intro=document.getElementById('intro'),hud=document.getElementById('hud');
 function enter(i){intro.style.display='none';hud.style.display='flex';document.getElementById('pad').style.display=matchMedia('(pointer:coarse)').matches?'flex':'none';if(window.goHall)goHall(i)}
 hallList.addEventListener('click',e=>{const b=e.target.closest('button');if(b)enter(+b.dataset.h)});

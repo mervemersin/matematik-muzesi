@@ -386,7 +386,7 @@ function boot(){
   tick(t){this.el.object3D.rotation.y=Math.PI+Math.sin(t*.0004)*.5}});
  /* ---------- movement ---------- */
  const RECTS=[[-LOB+.45,LOB-.45,-LOB+.45,LOB-.45]],PEDS=[];
- HALLS.forEach(h=>{const a0=-.2,a1=h.L-.45,b=HW-.45;const P=(a,bb)=>[h.o[0]+h.d[0]*a+h.l[0]*bb,h.o[1]+h.d[1]*a+h.l[1]*bb];const p1=P(a0,-b),p2=P(a1,b);
+ HALLS.forEach(h=>{const a0=-.8,a1=h.L-.45,b=HW-.45;const P=(a,bb)=>[h.o[0]+h.d[0]*a+h.l[0]*bb,h.o[1]+h.d[1]*a+h.l[1]*bb];const p1=P(a0,-b),p2=P(a1,b);
   RECTS.push([Math.min(p1[0],p2[0]),Math.max(p1[0],p2[0]),Math.min(p1[1],p2[1]),Math.max(p1[1],p2[1])])});
  PEDS.push([0,0,2.1]);
  const ok=(x,z)=>RECTS.some(r=>x>r[0]&&x<r[1]&&z>r[2]&&z<r[3])&&!PEDS.some(p=>(x-p[0])**2+(z-p[1])**2<p[2]*p[2]);

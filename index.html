@@ -666,7 +666,7 @@ function boot(){
     const cr=new T.Mesh(new T.TorusGeometry(1.2,.05,8,96),mat(GOLD));cr.rotation.x=Math.PI/2;cr.position.set(0,WING.RH-.03,4.0);g.add(cr);
     const fl=G();fl.position.set(2.6,0,5.7);g.add(fl);fl.add(at(new T.Mesh(new T.CylinderGeometry(.16,.2,.06,24),mat(GOLD)),0,.03,0));fl.add(rod(V(0,0,0),V(0,2.7,0),.022,mat('#3a2214',{clearcoat:.8})));fl.add(at(new T.Mesh(new T.SphereGeometry(.05,16,12),mat(GOLD)),0,2.74,0));
     const ft=new T.CanvasTexture(trFlag());ft.colorSpace=T.SRGBColorSpace;const fg=new T.PlaneGeometry(1.05,.7,24,8),pa=fg.attributes.position;for(let i=0;i<pa.count;i++){const x=pa.getX(i)+.525;pa.setZ(i,.05*Math.sin(x*6)*x)}fg.computeVertexNormals();
-    const fm=new T.Mesh(fg,new T.MeshBasicMaterial({map:ft,side:T.DoubleSide,toneMapped:false}));fm.position.set(-.55,2.3,0);fl.add(fm);fl.rotation.y=-.9;
+    const fm=new T.Mesh(fg,new T.MeshBasicMaterial({map:ft,side:T.DoubleSide,toneMapped:false}));fm.position.set(.55,2.3,0);fl.add(fm);fl.rotation.y=2.24;
     const tc=new T.CanvasTexture(termsCanvas());tc.colorSpace=T.SRGBColorSpace;const tp=new T.Mesh(new T.PlaneGeometry(1.05,1.35),new T.MeshBasicMaterial({map:tc,toneMapped:false}));tp.position.set(-WING.RW/2+.05,2.0,4.2);tp.rotation.y=Math.PI/2;g.add(tp);
     const li=new T.PointLight('#ffd9a0',3,7,2);li.position.set(0,WING.RH-1.2,4.0);g.add(li)}},
   {back:backTimurid,side:()=>sideWall('#d8bb8c','#b8925e','#1d4e89',['#1d4e89','#2bb3a8']),floor:()=>stoneFloor('#d9cbb0','#c8b795'),rug:()=>rugCanvas('#1d4e89','#7a2420','#e8d6a8'),pose:'point',yaw:-.45,fx:-.4,

@@ -50,11 +50,11 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
    <h1>Matematiğin izinde bir yürüyüş</h1>
    <p class="lead">Semerkant'taki rasathaneden bugünün sınıflarına uzanan üç salon ve altı odalı bir canlı heykeller galerisi. Her eserin yanında dönen bir matematik heykeli ve kısa bir hikâye sizi bekliyor.</p>
    <div class="halls" id="hallList"></div>
-   <button id="go">Müzeye gir</button>
+   <button id="go">Müzeye gir</button><button id="kutu" class="kutuBtn">VR kutusu modu</button>
    <div class="how">
     <div><h3>Bilgisayar</h3><p>W A S D ya da ok tuşlarıyla yürüyün, fareyle sürükleyerek bakın. Zemine tıklarsanız oraya gidersiniz.</p></div>
     <div><h3>Telefon</h3><p>Ekranı sürükleyerek bakın. Gitmek istediğiniz yere dokunun ya da alttaki oklarla yürüyün.</p></div>
-    <div><h3>VR gözlük</h3><p>Sağ alttaki gözlük simgesine basın. Sol çubukla yürüyün, sağ çubukla dönün, A ya da X ile salon değiştirin.</p></div>
+    <div><h3>VR gözlük ya da kutu</h3><p>Telefonu kutuya takacaksanız "VR kutusu modu"na basın, telefonu yan çevirip kutuya yerleştirin. Başınızı çevirerek bakın; ekrana dokunup basılı tutunca ya da zemindeki bir noktaya 2 saniye bakınca yürürsünüz.</p></div>
    </div>
   </div>
   <div class="hero" aria-hidden="true">
@@ -97,6 +97,14 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 #help h2{margin:0 0 10px;font-size:22px}
 #help li{margin-bottom:6px;color:#c5d0df}
 #help button{background:var(--ink);color:#0b111c;font-weight:700;margin-top:6px}
+
+.kutuBtn{background:#ffffff14;border:1px solid var(--line);font-weight:700;margin-inline-start:8px;min-height:52px}
+#kutuUI{display:none;position:fixed;inset:0;z-index:12;pointer-events:none}
+#kutuUI .mid{position:absolute;left:50%;top:0;bottom:0;width:2px;background:#000;transform:translateX(-1px)}
+#kutuUI button{pointer-events:auto;position:absolute;left:10px;top:10px;background:#000a;color:#fff;font-size:14px;min-height:40px;border:1px solid #fff4}
+#kutuUI p{position:absolute;left:50%;top:12px;transform:translateX(-50%);margin:0;background:#000b;color:#fff;font-size:13px;padding:6px 12px;border-radius:10px;max-width:80%;text-align:center}
+body.kutu #hud,body.kutu #pad,body.kutu #info,body.kutu .a-enter-vr,body.kutu .a-enter-ar{display:none!important}
+body.kutu #kutuUI{display:block}
 #load{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9;font-size:14px;color:var(--mute)}
 @media(max-width:600px){#map{width:110px}.chip{font-size:13px;padding:0 11px}.chip .full{display:none}.chip .short{display:inline}}
 </style>
@@ -111,8 +119,10 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
  <li><b>Telefon:</b> Ekranı sürükleyerek bakın. Zeminde bir noktaya dokunun ya da sol alttaki oklarla yürüyün.</li>
  <li><b>VR gözlük:</b> Sol çubukla yürüyün, sağ çubukla 30° dönün. Kolu zemine doğrultup tetiğe basarsanız oraya gidersiniz. A ya da X düğmesi sizi sıradaki salona götürür.</li>
  <li>Canlı heykeller lobinin arkasındaki koridorda, altı ayrı odada. Lobide arkanızı dönüp altın çerçeveli kapıdan girin ya da üstteki Canlı Heykeller düğmesine basın.</li>
+ <li><b>Telefon + VR kutusu:</b> Girişteki "VR kutusu modu"na basın, izin isterse verin, telefonu yan çevirip kutuya takın. Başınızı çevirerek bakın. Yürümek için kutunun düğmesine ya da ekrana basılı tutun; düğme yoksa zemindeki bir noktaya 2 saniye bakın, altın halka dolunca oraya yürürsünüz. Bluetooth kumanda bağlıysa onun çubuğuyla da yürüyebilirsiniz.</li>
  <li>Sağ üstteki kat planında bir salona dokunarak oraya geçebilirsiniz.</li>
 </ul><button id="hX">Anladım</button></div></div>
+<div id="kutuUI"><div class="mid"></div><button id="kutuX">Çık</button><p id="kutuMsg">Telefonu yan çevirip kutuya yerleştirin</p></div>
 <div id="load">Müze hazırlanıyor…</div>
 <div id="stage"></div>
 
@@ -640,6 +650,7 @@ function boot(){
   tick(t,dt){dt=Math.min(dt,50);const cam=document.getElementById('cam').object3D,p=this.el.object3D.position;
    let f=(keys.KeyW||keys.ArrowUp||touch.f?1:0)-(keys.KeyS||keys.ArrowDown||touch.b?1:0)+(Math.abs(this.ly)>.15?this.ly:0);
    let s=(keys.KeyD?1:0)-(keys.KeyA?1:0)+(Math.abs(this.lx)>.15?this.lx:0);
+   try{for(const gp of(navigator.getGamepads?navigator.getGamepads():[])){if(!gp)continue;const ax=gp.axes||[];if(Math.abs(ax[1]||0)>.25)f-=ax[1];if(Math.abs(ax[0]||0)>.25)s+=ax[0];if(gp.buttons&&gp.buttons[0]&&gp.buttons[0].pressed)f+=1}}catch(e){}
    if(keys.ArrowLeft||keys.ArrowRight){const L=document.getElementById('cam').components['look-controls'];if(L)L.yawObject.rotation.y+=(keys.ArrowLeft?1:-1)*dt*.0022}
    let mx=0,mz=0;
    if(f||s){this.target=null;cam.getWorldDirection(this.dir);this.dir.y=0;this.dir.normalize().negate();mx=this.dir.x*f-this.dir.z*s;mz=this.dir.z*f+this.dir.x*s}
@@ -736,12 +747,18 @@ function boot(){
    html+=plane(sd*(CW+WING.RD/2),0.005,zc,WING.RD,WING.RW,-90,0,`class="floor" ctex="key:rf${i};rx:3;ry:3"`);
    html+=`<a-entity position="${sd*CW} 0 ${zc}" rotation="0 ${sd*90} 0" lroom="i:${i}"></a-entity>`})}
 html+=`<a-entity light="type:ambient;intensity:.5;color:#ffe2c0"></a-entity><a-entity light="type:hemisphere;color:#ffe0b8;groundColor:#4a3828;intensity:.9"></a-entity><a-entity light="type:directional;intensity:.8;color:#ffd9a6" position="3 8 4"></a-entity><a-sky color="#0b111c"></a-sky>`;
- html+=`<a-entity id="rig" mover position="0 0 6.5"><a-entity id="cam" camera position="0 1.6 0" look-controls="pointerLockEnabled:false;magicWindowTrackingEnabled:false"></a-entity>
+ html+=`<a-entity id="rig" mover position="0 0 6.5"><a-entity id="cam" camera position="0 1.6 0" look-controls="pointerLockEnabled:false;magicWindowTrackingEnabled:false"><a-entity id="gaze" visible="false" position="0 0 -1" geometry="primitive:ring;radiusInner:.016;radiusOuter:.024;thetaLength:0.01" material="color:#f4b740;shader:flat;depthTest:false" cursor="fuse:true;fuseTimeout:2000;rayOrigin:entity" raycaster="objects:.floor;far:14;enabled:false" animation__fill="property:geometry.thetaLength;from:0.01;to:360;dur:2000;easing:linear;startEvents:fusing" animation__reset="property:geometry.thetaLength;to:0.01;dur:10;startEvents:mouseleave,click"><a-entity geometry="primitive:ring;radiusInner:.009;radiusOuter:.014" material="color:#ffffff;shader:flat;depthTest:false"></a-entity></a-entity></a-entity>
   <a-entity id="lh" laser-controls="hand:left" raycaster="objects:.hit,.floor;far:30;lineColor:#f4b740"></a-entity><a-entity id="rh" laser-controls="hand:right" raycaster="objects:.hit,.floor;far:30;lineColor:#f4b740"></a-entity></a-entity>`;
  document.getElementById('stage').innerHTML=`<a-scene renderer="antialias:true;colorManagement:true;foveationLevel:1;toneMapping:ACESFilmic;exposure:.85" cursor="rayOrigin:mouse;fuse:false" raycaster="objects:.hit,.floor;far:40" xr-mode-ui="enabled:true" loading-screen="enabled:false" device-orientation-permission-ui="enabled:false">${html}</a-scene>`;
 
  const scene=document.querySelector('a-scene');let dragged=false,down=null;
  scene.addEventListener('loaded',()=>{document.getElementById('load').remove();const cv=scene.canvas;
+  {const rnd=scene.renderer,orig=rnd.render.bind(rnd),stereo=new T.StereoCamera(),sz=new T.Vector2();stereo.eyeSep=.064;
+   rnd.render=(sc,cam)=>{if(!window.KUTU||scene.is('vr-mode'))return orig(sc,cam);rnd.getSize(sz);stereo.aspect=.5;cam.updateMatrixWorld();stereo.update(cam);rnd.setScissorTest(true);
+    rnd.setScissor(0,0,sz.x/2,sz.y);rnd.setViewport(0,0,sz.x/2,sz.y);orig(sc,stereo.cameraL);rnd.setScissor(sz.x/2,0,sz.x/2,sz.y);rnd.setViewport(sz.x/2,0,sz.x/2,sz.y);orig(sc,stereo.cameraR);rnd.setScissorTest(false);rnd.setViewport(0,0,sz.x,sz.y)}}
+  window.kutuOn=on=>{window.KUTU=on;document.body.classList.toggle('kutu',on);const cam=document.getElementById('cam'),gz=document.getElementById('gaze');
+   cam.setAttribute('look-controls',{magicWindowTrackingEnabled:on,touchEnabled:!on});if(on){const L=cam.components['look-controls'];if(L)L.pitchObject.rotation.x=0}
+   gz.setAttribute('visible',on);gz.setAttribute('raycaster','enabled',on);scene.setAttribute('raycaster','enabled',!on);touch.f=0;dragged=false;window.dispatchEvent(new Event('resize'))};
   try{const pm=new T.PMREMGenerator(scene.renderer);const et=new T.CanvasTexture(envCanvas());et.mapping=T.EquirectangularReflectionMapping;et.colorSpace=T.SRGBColorSpace;scene.object3D.environment=pm.fromEquirectangular(et).texture}catch(err){}
   cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];dragged=false});cv.addEventListener('pointermove',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])>8)dragged=true});cv.addEventListener('pointerup',()=>down=null);
   scene.addEventListener('enter-vr',()=>{dragged=false;document.getElementById('info').style.display='none'});
@@ -779,6 +796,13 @@ document.getElementById('go').addEventListener('click',()=>enter(-1));
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.id==='back'){intro.style.display='block';hud.style.display='none';document.getElementById('pad').style.display='none';document.getElementById('info').style.display='none';return}
  if(b.id==='hb'){document.getElementById('help').style.display='grid';return}goHall(+b.dataset.h)});
+let gyroSeen=false;addEventListener('deviceorientation',e=>{if(e.alpha!=null||e.beta!=null)gyroSeen=true});
+document.getElementById('kutu').addEventListener('click',()=>{const ps=[];try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)ps.push(DeviceOrientationEvent.requestPermission().catch(()=>'denied'))}catch(e){}
+ try{const fs=document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;if(fs)ps.push(Promise.resolve(fs.call(document.documentElement)).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{}))}catch(e){}
+ enter(-1);const go=()=>{if(window.kutuOn)window.kutuOn(true);else setTimeout(go,300)};go();const msg=document.getElementById('kutuMsg');msg.style.display='block';msg.textContent='Telefonu yan çevirip kutuya yerleştirin. Yürümek için ekrana basılı tutun ya da zemine 2 saniye bakın.';
+ Promise.all(ps).then(r=>{setTimeout(()=>{if(r.includes('denied'))msg.textContent='Hareket sensörüne izin verilmedi. Sayfayı yenileyip izin verin.';else if(!gyroSeen)msg.textContent='Telefonun hareket sensörü okunamadı; bu tarayıcıda baş takibi çalışmayabilir.';else msg.style.display='none'},4000)})});
+document.getElementById('kutuX').addEventListener('click',e=>{e.stopPropagation();if(window.kutuOn)window.kutuOn(false);try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(err){}});
+for(const[ev,v]of[['touchstart',1],['touchend',0],['touchcancel',0]])addEventListener(ev,e=>{if(!window.KUTU||e.target.id==='kutuX')return;touch.f=v&&e.touches.length?1:0},{passive:true});
 document.getElementById('hX').addEventListener('click',()=>document.getElementById('help').style.display='none');
 document.getElementById('iX').addEventListener('click',()=>document.getElementById('info').style.display='none');
 addEventListener('keydown',e=>{keys[e.code]=1;if(e.code==='Escape'){document.getElementById('info').style.display='none';document.getElementById('help').style.display='none'}});addEventListener('keyup',e=>keys[e.code]=0);

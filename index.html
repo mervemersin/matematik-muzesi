@@ -54,7 +54,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
    <div class="how">
     <div><h3>Bilgisayar</h3><p>W A S D ya da ok tuşlarıyla yürüyün, fareyle sürükleyerek bakın. Zemine tıklarsanız oraya gidersiniz.</p></div>
     <div><h3>Telefon</h3><p>Ekranı sürükleyerek bakın. Gitmek istediğiniz yere dokunun ya da alttaki oklarla yürüyün.</p></div>
-    <div><h3>VR gözlük ya da kutu</h3><p>Telefonu kutuya takacaksanız "VR kutusu modu"na basın, telefonu yan çevirip kutuya yerleştirin. Başınızı çevirerek bakın; ekrana dokunup basılı tutunca ya da zemindeki bir noktaya 2 saniye bakınca yürürsünüz.</p></div>
+    <div><h3>VR gözlük ya da kutu</h3><p>Telefonu kutuya takacaksanız "VR kutusu modu"na basın, telefonu yan çevirip kutuya yerleştirin. Başınızı çevirerek bakın; "ileri" ve "dur" diyerek, ekrana basılı tutarak ya da zemindeki bir noktaya 2 saniye bakarak yürürsünüz.</p></div>
    </div>
   </div>
   <div class="hero" aria-hidden="true">
@@ -119,7 +119,7 @@ body.kutu #kutuUI{display:block}
  <li><b>Telefon:</b> Ekranı sürükleyerek bakın. Zeminde bir noktaya dokunun ya da sol alttaki oklarla yürüyün.</li>
  <li><b>VR gözlük:</b> Sol çubukla yürüyün, sağ çubukla 30° dönün. Kolu zemine doğrultup tetiğe basarsanız oraya gidersiniz. A ya da X düğmesi sizi sıradaki salona götürür.</li>
  <li>Canlı heykeller lobinin arkasındaki koridorda, altı ayrı odada. Lobide arkanızı dönüp altın çerçeveli kapıdan girin ya da üstteki Canlı Heykeller düğmesine basın.</li>
- <li><b>Telefon + VR kutusu:</b> Girişteki "VR kutusu modu"na basın, izin isterse verin, telefonu yan çevirip kutuya takın. Başınızı çevirerek bakın. Yürümek için kutunun düğmesine ya da ekrana basılı tutun; düğme yoksa zemindeki bir noktaya 2 saniye bakın, altın halka dolunca oraya yürürsünüz. Bluetooth kumanda bağlıysa onun çubuğuyla da yürüyebilirsiniz.</li>
+ <li><b>Telefon + VR kutusu:</b> Girişteki "VR kutusu modu"na basın, izin isterse verin, telefonu yan çevirip kutuya takın. Başınızı çevirerek bakın. Yürümek için kutunun düğmesine ya da ekrana basılı tutun; düğme yoksa zemindeki bir noktaya 2 saniye bakın, altın halka dolunca oraya yürürsünüz. Bluetooth kumanda bağlıysa onun çubuğuyla da yürüyebilirsiniz. Sesli komutlar da çalışır: "ileri", "dur", "geri", "sağa", "sola" ya da bir salonun adı ("lobi", "Türk", "dünya", "öğrenci", "heykeller", "keşif", "Atayurt").</li>
  <li>Sağ üstteki kat planında bir salona dokunarak oraya geçebilirsiniz.</li>
 </ul><button id="hX">Anladım</button></div></div>
 <div id="kutuUI"><div class="mid"></div><button id="kutuX">Çık</button><p id="kutuMsg">Telefonu yan çevirip kutuya yerleştirin</p></div>
@@ -847,6 +847,7 @@ html+=`<a-entity light="type:ambient;intensity:.5;color:#ffe2c0"></a-entity><a-e
   {const rnd=scene.renderer,orig=rnd.render.bind(rnd),stereo=new T.StereoCamera(),sz=new T.Vector2();stereo.eyeSep=.064;
    rnd.render=(sc,cam)=>{if(!window.KUTU||scene.is('vr-mode'))return orig(sc,cam);rnd.getSize(sz);stereo.aspect=.5;cam.updateMatrixWorld();stereo.update(cam);rnd.setScissorTest(true);
     rnd.setScissor(0,0,sz.x/2,sz.y);rnd.setViewport(0,0,sz.x/2,sz.y);orig(sc,stereo.cameraL);rnd.setScissor(sz.x/2,0,sz.x/2,sz.y);rnd.setViewport(sz.x/2,0,sz.x/2,sz.y);orig(sc,stereo.cameraR);rnd.setScissorTest(false);rnd.setViewport(0,0,sz.x,sz.y)}}
+  window.turnRig=sd=>{const m=document.getElementById('rig').components.mover;if(m)m.snap(sd)};
   window.kutuOn=on=>{window.KUTU=on;document.body.classList.toggle('kutu',on);const cam=document.getElementById('cam'),gz=document.getElementById('gaze');
    cam.setAttribute('look-controls',{magicWindowTrackingEnabled:on,touchEnabled:!on});if(on){const L=cam.components['look-controls'];if(L)L.pitchObject.rotation.x=0}
    gz.setAttribute('visible',on);gz.setAttribute('raycaster','enabled',on);scene.setAttribute('raycaster','enabled',!on);touch.f=0;dragged=false;window.dispatchEvent(new Event('resize'))};
@@ -887,12 +888,24 @@ document.getElementById('go').addEventListener('click',()=>enter(-1));
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.id==='back'){intro.style.display='block';hud.style.display='none';document.getElementById('pad').style.display='none';document.getElementById('info').style.display='none';return}
  if(b.id==='hb'){document.getElementById('help').style.display='grid';return}goHall(+b.dataset.h)});
+
+let REC=null,voiceOn=false,lastCmd='',lastT=0,msgTimer=0;
+function kmsg(t,ms){const m=document.getElementById('kutuMsg');m.style.display='block';m.textContent=t;clearTimeout(msgTimer);if(ms)msgTimer=setTimeout(()=>m.style.display='none',ms)}
+function startVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){kmsg('Bu tarayıcı sesli komutu desteklemiyor; ekrana dokunarak ya da bakarak yürüyebilirsiniz.',6000);return}
+ if(REC)return;REC=new SR();REC.lang='tr-TR';REC.continuous=true;REC.interimResults=true;voiceOn=true;
+ REC.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const words=e.results[i][0].transcript.toLocaleLowerCase('tr').trim().split(/\s+/);if(words.length)voiceCmd(words[words.length-1])}};
+ REC.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){voiceOn=false;kmsg('Mikrofona izin verilmedi; sesli komut kapalı.',6000)}};
+ REC.onend=()=>{if(voiceOn)setTimeout(()=>{try{REC&&REC.start()}catch(err){}},250)};try{REC.start()}catch(err){}}
+function stopVoice(){voiceOn=false;touch.f=0;touch.b=0;try{REC&&REC.stop()}catch(e){}REC=null}
+function voiceCmd(w){const C=[[/^(ileri|yürü|git|ilerle)/,'ileri','İleri'],[/^(dur|stop|bekle)/,'dur','Dur'],[/^geri/,'geri','Geri'],[/^sağ/,'sag','Sağa dön'],[/^sol/,'sol','Sola dön'],[/^lobi/,-1,'Lobi'],[/^türk/,0,'Türk Matematikçiler'],[/^dünya/,1,'Dünyadan Matematikçiler'],[/^öğrenci/,2,'Öğrenci Eserleri'],[/^heykel/,-3,'Canlı Heykeller'],[/^keşif/,-4,'Keşif Salonu'],[/^atayurt/,-2,'Atayurt köşesi']];
+ const m=C.find(([re])=>re.test(w));if(!m)return;const c=m[1],now=Date.now();if(c===lastCmd&&now-lastT<1500)return;lastCmd=c;lastT=now;kmsg('Komut: '+m[2],1500);
+ if(c==='ileri'){touch.b=0;touch.f=1}else if(c==='geri'){touch.f=0;touch.b=1}else if(c==='dur'){touch.f=0;touch.b=0}else if(c==='sag'||c==='sol'){window.turnRig&&turnRig(c==='sag'?-1:1)}else{touch.f=0;touch.b=0;window.goHall&&goHall(c)}}
 let gyroSeen=false;addEventListener('deviceorientation',e=>{if(e.alpha!=null||e.beta!=null)gyroSeen=true});
 document.getElementById('kutu').addEventListener('click',()=>{const ps=[];try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)ps.push(DeviceOrientationEvent.requestPermission().catch(()=>'denied'))}catch(e){}
  try{const fs=document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;if(fs)ps.push(Promise.resolve(fs.call(document.documentElement)).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{}))}catch(e){}
- enter(-1);const go=()=>{if(window.kutuOn)window.kutuOn(true);else setTimeout(go,300)};go();const msg=document.getElementById('kutuMsg');msg.style.display='block';msg.textContent='Telefonu yan çevirip kutuya yerleştirin. Yürümek için ekrana basılı tutun ya da zemine 2 saniye bakın.';
+ startVoice();enter(-1);const go=()=>{if(window.kutuOn)window.kutuOn(true);else setTimeout(go,300)};go();const msg=document.getElementById('kutuMsg');msg.style.display='block';msg.textContent='Telefonu yan çevirip kutuya yerleştirin. Sesli komutlar: "ileri", "dur", "geri", "sağa", "sola".';
  Promise.all(ps).then(r=>{setTimeout(()=>{if(r.includes('denied'))msg.textContent='Hareket sensörüne izin verilmedi. Sayfayı yenileyip izin verin.';else if(!gyroSeen)msg.textContent='Telefonun hareket sensörü okunamadı; bu tarayıcıda baş takibi çalışmayabilir.';else msg.style.display='none'},4000)})});
-document.getElementById('kutuX').addEventListener('click',e=>{e.stopPropagation();if(window.kutuOn)window.kutuOn(false);try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(err){}});
+document.getElementById('kutuX').addEventListener('click',e=>{e.stopPropagation();stopVoice();if(window.kutuOn)window.kutuOn(false);try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(err){}});
 for(const[ev,v]of[['touchstart',1],['touchend',0],['touchcancel',0]])addEventListener(ev,e=>{if(!window.KUTU||e.target.id==='kutuX')return;touch.f=v&&e.touches.length?1:0},{passive:true});
 document.getElementById('hX').addEventListener('click',()=>document.getElementById('help').style.display='none');
 document.getElementById('iX').addEventListener('click',()=>document.getElementById('info').style.display='none');

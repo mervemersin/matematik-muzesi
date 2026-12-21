@@ -276,7 +276,7 @@ function sierpCanvas(){return cv(512,380,(g,w,h)=>{g.fillStyle='#fbfbf7';g.fillR
  g.fillStyle='#2f5d9a';const t=(x,y,s,l)=>{if(!l){g.beginPath();g.moveTo(x,y);g.lineTo(x+s,y);g.lineTo(x+s/2,y-s*.866);g.closePath();g.fill();return}t(x,y,s/2,l-1);t(x+s/2,y,s/2,l-1);t(x+s/4,y-s*.433,s/2,l-1)};t(80,340,350,4)})}
 
 const ROOM_INFO=[
- {t:'Mustafa Kemal Atatürk',y:'1881 – 1938',f:'Dolmabahçe Sarayı · 1936–37',k:'açı · üçgen · kenar · çap',d:'1936–1937 kışında Dolmabahçe Sarayı\'nda kendi eliyle Geometri kitabını yazdı. Açı, üçgen, kenar, köşegen, çap, yarıçap, teğet gibi bugün kullandığımız Türkçe terimleri bu kitapla yerleştirdi. 44 sayfalık kitap 1937\'de yazar adı olmadan yayımlandı.'},
+ {t:'Mustafa Kemal Atatürk',y:'1881 – 1938',f:'Dolmabahçe Sarayı · 1936–37',k:'açı · üçgen · kenar · çap',d:'1936–1937 kışında Dolmabahçe Sarayı\'nda kendi eliyle Geometri kitabını yazdı. Açı, üçgen, kenar, köşegen, çap, yarıçap, teğet gibi bugün kullandığımız Türkçe terimleri bu kitapla yerleştirdi. 44 sayfalık kitap 1937\'de yazar adı olmadan yayımlandı. Heykel modeli: Gürkan GÜRBÜZ (Sketchfab), CC BY 4.0.'},
  {t:'Uluğ Bey',y:'1394 – 1449',f:'Semerkant Rasathanesi · 1420\'ler',k:'sin 1° ≈ 0,017452406437',d:'Semerkant Rasathanesi\'nde yıldızların konumu, yerin altına doğru inen dev bir mermer yayla (Fahri sekstantı) ölçülürdü. Uluğ Bey burada binden fazla yıldızı içeren Zîc-i Uluğ Bey kataloğunu hazırlattı.'},
  {t:'Takiyüddin',y:'1526 – 1585',f:'İstanbul Rasathanesi · 1577',k:'Ondalık trigonometri cetvelleri',d:'Tophane sırtlarında kurduğu rasathanede gök cisimlerini büyük halkalı aletlerle ölçtü. Mekanik saatler üzerine bir kitap yazdı ve trigonometri cetvellerinde ondalık kesirleri kullandı.'},
  {t:'Gelenbevi İsmail Efendi',y:'1730 – 1790/91',f:'Mühendishane · 1787',k:'log(a · b) = log a + log b',d:'Mum ışığında Logaritma Şerhi üzerinde çalışıyor. Logaritmayı 1614\'te İskoç matematikçi John Napier buldu; Gelenbevi bu yöntemi Osmanlı\'ya tanıtan bilginlerden biri oldu ve Mühendishane\'de geometri okuttu.'},
@@ -650,7 +650,7 @@ function boot(){
  function smallTable(r,p,top){const m=mat('#5a3a24',{roughness:.5,clearcoat:.3});P3(r,new T.Mesh(new T.BoxGeometry(.46,.025,.34),m),p.x,top,p.z);for(const dx of[-.2,.2])for(const dz of[-.14,.14])P3(r,new T.Mesh(new T.BoxGeometry(.025,top,.025),m),p.x+dx,top/2,p.z+dz)}
  function texMesh(geo,c,o){const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return new T.Mesh(geo,new T.MeshStandardMaterial(Object.assign({map:t,roughness:.5},o||{})))}
  const RCFG=[
-  {back:backPalace,side:damaskWall,floor:parquetCanvas,rug:()=>rugCanvas('#7a1420','#c9a24a','#e8d6a8'),pose:'board',yaw:-.3,fx:-.5,
+  {glb:'ataturk.glb',glbYaw:0,back:backPalace,side:damaskWall,floor:parquetCanvas,rug:()=>rugCanvas('#7a1420','#c9a24a','#e8d6a8'),pose:'board',yaw:-.3,fx:-.5,
    fig:{stand:true,suit:true,frak:true,cloth:'#060608',pants:'#060608',hat:'hair',hair:'#a8916e',brow:'#8a7556',eye:'#3f6fa8'},
    props:(r,F)=>{const fr=mat('#3a2214',{roughness:.35,clearcoat:.8});P3(r,new T.Mesh(new T.BoxGeometry(1.34,.94,.05),mat(GOLD)),.75,1.12,-.37);const bt=new T.CanvasTexture(geoBoard());bt.colorSpace=T.SRGBColorSpace;bt.anisotropy=8;const bd=new T.Mesh(new T.PlaneGeometry(1.24,.84),new T.MeshBasicMaterial({map:bt,toneMapped:false}));bd.position.set(.75,1.12,-.342);r.add(bd);
     for(const dx of[.25,1.25])r.add(rod(V(dx,0,-.4),V(dx,.72,-.4),.02,fr));
@@ -711,7 +711,13 @@ function boot(){
    const brass=mat(GOLD),xs=[-2.7,-.9,.9,2.7];xs.forEach(x=>{g.add(at(new T.Mesh(new T.CylinderGeometry(.028,.028,.9,12),brass),x,.45,3.25),at(new T.Mesh(new T.CylinderGeometry(.14,.16,.04,24),brass),x,.02,3.25),at(new T.Mesh(new T.SphereGeometry(.05,14,10),brass),x,.92,3.25))});
    for(let k=0;k<3;k++){const a=xs[k],b=xs[k+1],pts=[];for(let j=0;j<=16;j++){const u=j/16;pts.push(V(a+(b-a)*u,.86-.16*Math.sin(Math.PI*u),3.25))}g.add(tube(pts,.017,'#5a0d0d'))}
    const F=makeFig2(R.fig);F.spin=[];F.root.scale.setScalar(1.35);const fg=G();fg.position.set(R.fx||0,0,4.9);fg.rotation.y=Math.PI+(R.yaw||0);F.root.position.y=R.fig.stand?0:R.fig.chair?.45*1.35:.13*1.35;fg.add(F.root);g.add(fg);
-   R.props(F.root,F);if(R.room)R.room(g,F);this.F=F;this.R=R;this.ph=Math.random()*10;this.el.setObject3D('mesh',g)},
+   R.props(F.root,F);if(R.room)R.room(g,F);
+   if(R.glb){F.torso.visible=false;['lu','lf','lh','ru','rf','rh'].forEach(k=>F.parts[k].visible=false);F.quill.visible=false;
+    const e=document.createElement('a-entity');e.setAttribute('position',`${R.fx||0} 0 4.9`);e.setAttribute('rotation',`0 ${180+(R.yaw||0)*57.3+(R.glbYaw||0)} 0`);
+    e.addEventListener('model-loaded',()=>{const o=e.getObject3D('mesh');if(!o)return;o.updateMatrixWorld(true);let bx=new T.Box3().setFromObject(o);o.scale.multiplyScalar(1.8/Math.max(.01,bx.max.y-bx.min.y));o.updateMatrixWorld(true);bx=new T.Box3().setFromObject(o);
+     const c=e.object3D.worldToLocal(bx.getCenter(new T.Vector3()));o.position.x-=c.x;o.position.z-=c.z;const ew=new T.Vector3();e.object3D.getWorldPosition(ew);o.position.y-=bx.min.y-ew.y;
+     o.traverse(m=>{if(m.isMesh&&m.material){m.material.envMapIntensity=.6}})});
+    e.setAttribute('gltf-model','url('+R.glb+')');this.el.appendChild(e)}this.F=F;this.R=R;this.ph=Math.random()*10;this.el.setObject3D('mesh',g)},
   tick(t){const F=this.F,R=this.R,w=t/1000,p=POSES[R.pose](w,this.ph,R.anim||{});F.torso.rotation.x=p.lean;F.torso.scale.y=1+.01*Math.sin(w*1.4);F.neck.rotation.set(p.nx,p.ny,p.nz);
    for(const[sd,k,Tg]of[['r',1,p.R],['l',-1,p.L]]){const Sh=V(k*.18,F.shY,0).applyEuler(F.torso.rotation),E=ik(Sh,Tg,F.L.ua,F.L.fa,V(k*.7,-1,-.3));placeLimb(F.parts[sd+'u'],Sh,E);placeLimb(F.parts[sd+'f'],E,Tg);F.parts[sd+'h'].position.copy(Tg)}
    F.quill.visible=R.pose=='write';F.quill.position.copy(p.R);if(F.flame){const f=1+.14*Math.sin(t*.031)+.08*Math.sin(t*.017+1);F.flame.scale.set(1,f,1);F.fl.intensity=F.flBase*f}F.spin.forEach(([o,ax,sp])=>o.rotation[ax]+=sp)}});

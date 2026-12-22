@@ -2,7 +2,13 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Matematik Müzesi">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Sanal Matematik Müzesi</title>
 <meta name="claude:search" content="Tarayıcıda, telefonda ve VR gözlükle gezilebilen 3D sanal matematik müzesi. Merkezî bir lobiden (köşesinde okul logosunun altın oran çözümlemesi var) Türk matematikçiler, dünyadan matematikçiler ve öğrenci eserleri salonlarına geçilir; her eserde dönen bir matematik heykeli ve tanıtım panosu bulunur. Koyu duvarlı, ışık şeritli, modern bir sanal galeri; WebXR ile çalışır.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,7 +80,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 </section>
 
 <style>
-#hud{position:fixed;top:12px;left:12px;right:12px;z-index:10;display:none;gap:8px;align-items:flex-start;pointer-events:none}
+#hud{position:fixed;top:calc(12px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right));z-index:10;display:none;gap:8px;align-items:flex-start;pointer-events:none}
 #hud>*{pointer-events:auto}
 #chips{display:flex;gap:6px;flex-wrap:wrap;flex:1}
 .chip{background:#0b111ccc;backdrop-filter:blur(10px);border:1px solid var(--line);font-size:14px;font-weight:600;padding:0 14px;display:inline-flex;align-items:center;gap:8px}
@@ -119,6 +125,7 @@ body.kutu #kutuUI{display:block}
  <li><b>Telefon:</b> Ekranı sürükleyerek bakın. Zeminde bir noktaya dokunun ya da sol alttaki oklarla yürüyün.</li>
  <li><b>VR gözlük:</b> Sol çubukla yürüyün, sağ çubukla 30° dönün. Kolu zemine doğrultup tetiğe basarsanız oraya gidersiniz. A ya da X düğmesi sizi sıradaki salona götürür.</li>
  <li>Canlı heykeller lobinin arkasındaki koridorda, yedi ayrı odada. Lobide arkanızı dönüp altın çerçeveli kapıdan girin ya da üstteki Canlı Heykeller düğmesine basın.</li>
+ <li><b>Tam ekran (iPhone):</b> Safari'de alttaki Paylaş düğmesine basıp "Ana Ekrana Ekle"yi seçin. Müzeyi Ana Ekran'daki simgeden açınca adres çubuğu görünmez.</li>
  <li><b>Telefon + VR kutusu:</b> Girişteki "VR kutusu modu"na basın, izin isterse verin, telefonu yan çevirip kutuya takın. Başınızı çevirerek bakın. Yürümek için kutunun düğmesine ya da ekrana basılı tutun; düğme yoksa zemindeki bir noktaya 2 saniye bakın, altın halka dolunca oraya yürürsünüz. Bluetooth kumanda bağlıysa onun çubuğuyla da yürüyebilirsiniz. Sesli komutlar da çalışır: "ileri", "dur", "geri", "sağa", "sola" ya da bir salonun adı ("lobi", "Türk", "dünya", "öğrenci", "heykeller", "keşif", "Atayurt").</li>
  <li><b>PS ya da Xbox kolu:</b> Kolu Bluetooth ile telefona veya bilgisayara bağlayın, sayfada herhangi bir tuşa bir kez basın. Sol çubuk ya da yön tuşları: yürü. Sağ çubuk: dön. R2: ileri. R1 / L1: sonraki / önceki salon. Üçgen: lobi. Bir esere bakıp X'e basınca eser elinize gelir; sağ çubukla çevirin, sol çubukla yaklaştırın, O ile bırakın.</li>
  <li><b>Eserleri inceleyin:</b> Bilgisayarda bir esere bakıp E tuşuna basın ya da esere tıklayıp "İncele"yi seçin; sürükleyerek çevirin, fare tekerleğiyle yaklaştırın.</li>
@@ -1024,6 +1031,7 @@ let gyroSeen=false;addEventListener('deviceorientation',e=>{if(e.alpha!=null||e.
 document.getElementById('kutu').addEventListener('click',()=>{const ps=[];try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)ps.push(DeviceOrientationEvent.requestPermission().catch(()=>'denied'))}catch(e){}
  try{const fs=document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;if(fs)ps.push(Promise.resolve(fs.call(document.documentElement)).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{}))}catch(e){}
  startVoice();enter(-1);const go=()=>{if(window.kutuOn)window.kutuOn(true);else setTimeout(go,300)};go();const msg=document.getElementById('kutuMsg');msg.style.display='block';msg.textContent='Telefonu yan çevirip kutuya yerleştirin. Sesli komutlar: "ileri", "dur", "geri", "sağa", "sola".';
+ const standalone=navigator.standalone||matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches;if(/iPhone|iPod/.test(navigator.userAgent)&&!standalone)setTimeout(()=>kmsg('Tam ekran için: Safari\'de Paylaş → Ana Ekrana Ekle, sonra müzeyi o simgeden açın.',9000),4500);
  Promise.all(ps).then(r=>{setTimeout(()=>{if(r.includes('denied'))msg.textContent='Hareket sensörüne izin verilmedi. Sayfayı yenileyip izin verin.';else if(!gyroSeen)msg.textContent='Telefonun hareket sensörü okunamadı; bu tarayıcıda baş takibi çalışmayabilir.';else msg.style.display='none'},4000)})});
 document.getElementById('kutuV').addEventListener('click',e=>{e.stopPropagation();stopVoice();startVoice()});
 document.getElementById('kutuX').addEventListener('click',e=>{e.stopPropagation();stopVoice();if(window.kutuOn)window.kutuOn(false);try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(err){}});
